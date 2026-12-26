@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          # Static binaries, so they also run on an old Raspberry Pi OS.
+          - target: aarch64-unknown-linux-musl # Pi 3/4/5 with a 64-bit system
+          - target: armv7-unknown-linux-musleabihf # Pi 2/3/4 with a 32-bit system
+          - target: arm-unknown-linux-musleabihf # Pi 1 / Zero
+          - target: x86_64-unknown-linux-musl
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+      - run: cargo install cross --locked
+      - run: cross build --release --target ${{ matrix.target }}
+      - name: Package
+        run: |
+          name=foehn-${{ github.ref_name }}-${{ matrix.target }}
+          mkdir "$name"
+          cp target/${{ matrix.target }}/release/foehn README.md LICENSE config.example.toml dist/foehn.service "$name/"
+          tar czf "$name.tar.gz" "$name"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: foehn-*.tar.gz

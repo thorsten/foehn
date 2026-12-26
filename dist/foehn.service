@@ -1,0 +1,28 @@
+[Unit]
+Description=Foehn heat pump bridge (LWZ / THZ)
+Documentation=https://github.com/thorsten/foehn
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/foehn --config /etc/foehn/config.toml run
+Restart=on-failure
+RestartSec=5
+# Optional, readable by root only: FOEHN_MQTT_PASSWORD=... and FOEHN_API_TOKEN=...
+# Keep secrets there: the config file has to be readable by the service user.
+EnvironmentFile=-/etc/foehn/env
+
+# Runs as its own user; "dialout" owns the serial ports on Raspberry Pi OS.
+DynamicUser=yes
+SupplementaryGroups=dialout
+
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

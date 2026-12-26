@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test
+
+  tables:
+    # The register tables must match what the extraction script produces.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          curl -fsSL -o 00_THZ.pm https://raw.githubusercontent.com/fhem/fhem-mirror/master/fhem/FHEM/00_THZ.pm
+          perl tools/extract_tables.pl 00_THZ.pm > new.json
+          diff -q new.json data/thz-registers.json || echo "::warning::FHEM's 00_THZ.pm has changed, consider updating data/thz-registers.json"

@@ -1,0 +1,56 @@
+# Föhn configuration. Copy to /etc/foehn/config.toml and adjust.
+
+[device]
+# Serial port of the heat pump's service interface,
+# "tcp://host:port" for a ser2net bridge,
+# or "sim://" for the built-in simulator (no hardware needed).
+port = "/dev/ttyUSB0"
+baud = 115200
+
+# Register table to use, same values as the FHEM attribute "firmware":
+# 2.06, 2.14, 2.14j, 4.39, 4.39technician, 5.39, 5.39technician
+firmware = "5.39"
+
+# true: nothing is ever written to the heat pump.
+read_only = true
+
+# How long to wait for an answer, and the pause between two requests.
+timeout_ms = 1000
+request_gap_ms = 500
+
+# How often registers are read, in seconds.
+# 0 = read once after connecting, then only on request.
+[poll]
+status = 60          # temperatures, pumps, fans (sGlobal, sHC1, sDHW, ...)
+energy = 900         # energy counters (sHeatHCTotal, sElectrDHWDay, ...)
+slow = 3600          # operating hours, fault list, firmware
+parameters = 21600   # settings (p01RoomTempDayHC1, ...)
+programs = 0         # weekly time programs
+# Registers that are never read automatically, e.g. if you have no solar or second circuit.
+exclude = []
+
+# Per-register overrides.
+[poll.registers]
+# sGlobal = 30
+
+[api]
+enabled = true
+listen = "0.0.0.0:8580"
+# When set, requests that talk to the heat pump (PUT, refresh, raw) need the header
+# "Authorization: Bearer <token>". Can also come from the environment variable
+# FOEHN_API_TOKEN. Required when read_only = false and the API is reachable from
+# other machines (listen is not 127.0.0.1).
+# token = "change-me"
+
+[mqtt]
+enabled = false
+host = "localhost"
+port = 1883
+# username = "foehn"
+# password = "secret"        # or environment variable FOEHN_MQTT_PASSWORD
+client_id = "foehn"
+base_topic = "foehn"
+# Announce all entities to Home Assistant (MQTT discovery).
+discovery = true
+discovery_prefix = "homeassistant"
+device_name = "Heat pump"

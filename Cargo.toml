@@ -1,0 +1,37 @@
+[package]
+name = "foehn"
+version = "0.1.0"
+edition = "2024"
+description = "Bridge between Stiebel Eltron LWZ / Tecalor THZ heat pumps and REST, MQTT and Home Assistant"
+license = "GPL-2.0-or-later"
+repository = "https://github.com/thorsten/foehn"
+readme = "README.md"
+keywords = ["heat-pump", "stiebel-eltron", "home-assistant", "mqtt", "smart-home"]
+categories = ["command-line-utilities", "hardware-support"]
+exclude = ["/.github", "/docs"]
+
+[dependencies]
+anyhow = "1.0.105"
+axum = "0.8.9"
+clap = { version = "4.6.10", features = ["derive"] }
+rumqttc = { version = "0.25.1", default-features = false }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.24"
+time = { version = "0.3.55", features = ["formatting"] }
+tokio = { version = "1.55.0", features = ["rt-multi-thread", "macros", "io-util", "net", "time", "sync", "signal"] }
+tokio-serial = "5.5.0"
+toml = "1.2.3"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+
+[dev-dependencies]
+http-body-util = "0.1.5"
+tower = { version = "0.5.3", features = ["util"] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

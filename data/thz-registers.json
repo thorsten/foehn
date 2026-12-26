@@ -1,0 +1,6843 @@
+{
+   "groups" : {
+      "getsonly206" : [
+         {
+            "cmd2" : "01",
+            "name" : "pFan",
+            "type" : "01pxx206"
+         },
+         {
+            "cmd2" : "FD",
+            "name" : "sFirmware",
+            "type" : "FDfirm"
+         },
+         {
+            "cmd2" : "FB",
+            "name" : "sGlobal",
+            "type" : "FBglob206"
+         },
+         {
+            "cmd2" : "F4",
+            "name" : "sHC1",
+            "type" : "F4hc1"
+         },
+         {
+            "cmd2" : "D1",
+            "name" : "sLast10errors",
+            "type" : "D1last206"
+         }
+      ],
+      "getsonly214" : [
+         {
+            "cmd2" : "02",
+            "name" : "pExpert",
+            "type" : "02pxx206"
+         },
+         {
+            "cmd2" : "01",
+            "name" : "pFan",
+            "type" : "01pxx214"
+         },
+         {
+            "cmd2" : "F2",
+            "name" : "sControl",
+            "type" : "F2type"
+         },
+         {
+            "cmd2" : "FB",
+            "name" : "sGlobal",
+            "type" : "FBglob214"
+         },
+         {
+            "cmd2" : "F4",
+            "name" : "sHC1",
+            "type" : "F4hc1214"
+         }
+      ],
+      "getsonly214j" : [
+         {
+            "cmd2" : "02",
+            "name" : "pExpert",
+            "type" : "02pxx206"
+         },
+         {
+            "cmd2" : "01",
+            "name" : "pFan",
+            "type" : "01pxx214"
+         },
+         {
+            "cmd2" : "F2",
+            "name" : "sControl",
+            "type" : "F2type"
+         },
+         {
+            "cmd2" : "FB",
+            "name" : "sGlobal",
+            "type" : "FBglob214"
+         },
+         {
+            "cmd2" : "F4",
+            "name" : "sHC1",
+            "type" : "F4hc1214j"
+         }
+      ],
+      "getsonly2xx" : [
+         {
+            "name" : "inputVentilatorPower",
+            "parent" : "sGlobal",
+            "unit" : "%"
+         },
+         {
+            "name" : "inputVentilatorSpeed",
+            "parent" : "sGlobal",
+            "unit" : "%"
+         },
+         {
+            "name" : "mainVentilatorPower",
+            "parent" : "sGlobal",
+            "unit" : "%"
+         },
+         {
+            "name" : "mainVentilatorSpeed",
+            "parent" : "sGlobal",
+            "unit" : "%"
+         },
+         {
+            "name" : "outputVentilatorPower",
+            "parent" : "sGlobal",
+            "unit" : "%"
+         },
+         {
+            "name" : "outputVentilatorSpeed",
+            "parent" : "sGlobal",
+            "unit" : "%"
+         },
+         {
+            "cmd2" : "17",
+            "name" : "p01-p12",
+            "type" : "17pxx206"
+         },
+         {
+            "cmd2" : "0F",
+            "name" : "pAbsence",
+            "type" : "0Fpxx206"
+         },
+         {
+            "cmd2" : "0A",
+            "name" : "pCircPump",
+            "type" : "0Apxx206"
+         },
+         {
+            "cmd2" : "07",
+            "name" : "pDHW",
+            "type" : "07pxx206"
+         },
+         {
+            "cmd2" : "0C",
+            "name" : "pDHWProg",
+            "type" : "0Cpxx206"
+         },
+         {
+            "cmd2" : "04",
+            "name" : "pDefrostAA",
+            "type" : "04pxx206"
+         },
+         {
+            "cmd2" : "03",
+            "name" : "pDefrostEva",
+            "type" : "03pxx206"
+         },
+         {
+            "cmd2" : "10",
+            "name" : "pDryHeat",
+            "type" : "10pxx206"
+         },
+         {
+            "cmd2" : "0D",
+            "name" : "pFanProg",
+            "type" : "0Dpxx206"
+         },
+         {
+            "cmd2" : "05",
+            "name" : "pHeat1",
+            "type" : "05pxx206"
+         },
+         {
+            "cmd2" : "06",
+            "name" : "pHeat2",
+            "type" : "06pxx206"
+         },
+         {
+            "cmd2" : "0B",
+            "name" : "pHeatProg",
+            "type" : "0Bpxx206"
+         },
+         {
+            "cmd2" : "0E",
+            "name" : "pRestart",
+            "type" : "0Epxx206"
+         },
+         {
+            "cmd2" : "08",
+            "name" : "pSolar",
+            "type" : "08pxx206"
+         },
+         {
+            "cmd2" : "F2",
+            "name" : "sControl",
+            "type" : "F2ctrl"
+         },
+         {
+            "cmd2" : "F3",
+            "name" : "sDHW",
+            "type" : "F3dhw"
+         },
+         {
+            "cmd2" : "E8",
+            "name" : "sFan",
+            "type" : "E8fan206"
+         },
+         {
+            "cmd2" : "F5",
+            "name" : "sHC2",
+            "type" : "F5hc2"
+         },
+         {
+            "cmd2" : "09",
+            "name" : "sHistory",
+            "type" : "09his206"
+         },
+         {
+            "cmd2" : "EE",
+            "name" : "sProgram",
+            "type" : "EEprg206"
+         },
+         {
+            "cmd2" : "16",
+            "name" : "sSol",
+            "type" : "16sol"
+         },
+         {
+            "cmd2" : "F6",
+            "name" : "sSystem",
+            "type" : "F6sys206"
+         },
+         {
+            "cmd2" : "FC",
+            "name" : "sTimedate",
+            "type" : "FCtime206"
+         }
+      ],
+      "getsonly439" : [
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "cmd2" : "0A05D1",
+            "name" : "party-time",
+            "type" : "8party"
+         },
+         {
+            "cmd2" : "0A0924",
+            "cmd3" : "0A0925",
+            "name" : "sBoostDHWTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "0A0928",
+            "cmd3" : "0A0929",
+            "name" : "sBoostHCTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "F2",
+            "name" : "sControl",
+            "type" : "F2ctrl"
+         },
+         {
+            "cmd2" : "F3",
+            "name" : "sDHW",
+            "type" : "F3dhw"
+         },
+         {
+            "cmd2" : "0A0176",
+            "name" : "sDisplay",
+            "type" : "0A0176Dis"
+         },
+         {
+            "cmd2" : "0A091A",
+            "cmd3" : "0A091B",
+            "name" : "sElectrDHWDay",
+            "type" : "1clean",
+            "unit" : "Wh"
+         },
+         {
+            "cmd2" : "0A091C",
+            "cmd3" : "0A091D",
+            "name" : "sElectrDHWTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "0A091E",
+            "cmd3" : "0A091F",
+            "name" : "sElectrHCDay",
+            "type" : "1clean",
+            "unit" : "Wh"
+         },
+         {
+            "cmd2" : "0A0920",
+            "cmd3" : "0A0921",
+            "name" : "sElectrHCTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "E8",
+            "name" : "sFan",
+            "type" : "E8fan"
+         },
+         {
+            "cmd2" : "FD",
+            "name" : "sFirmware",
+            "type" : "FDfirm"
+         },
+         {
+            "cmd2" : "FE",
+            "name" : "sFirmware-Id",
+            "type" : "FEfirmId"
+         },
+         {
+            "cmd2" : "FB",
+            "name" : "sGlobal",
+            "type" : "FBglob"
+         },
+         {
+            "cmd2" : "F4",
+            "name" : "sHC1",
+            "type" : "F4hc1"
+         },
+         {
+            "cmd2" : "F5",
+            "name" : "sHC2",
+            "type" : "F5hc2"
+         },
+         {
+            "cmd2" : "0A092A",
+            "cmd3" : "0A092B",
+            "name" : "sHeatDHWDay",
+            "type" : "1clean",
+            "unit" : "Wh"
+         },
+         {
+            "cmd2" : "0A092C",
+            "cmd3" : "0A092D",
+            "name" : "sHeatDHWTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "0A092E",
+            "cmd3" : "0A092F",
+            "name" : "sHeatHCDay",
+            "type" : "1clean",
+            "unit" : "Wh"
+         },
+         {
+            "cmd2" : "0A0930",
+            "cmd3" : "0A0931",
+            "name" : "sHeatHCTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "0A03AE",
+            "cmd3" : "0A03AF",
+            "name" : "sHeatRecoveredDay",
+            "type" : "1clean",
+            "unit" : "Wh"
+         },
+         {
+            "cmd2" : "0A03B0",
+            "cmd3" : "0A03B1",
+            "name" : "sHeatRecoveredTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "09",
+            "name" : "sHistory",
+            "type" : "09his"
+         },
+         {
+            "cmd2" : "D1",
+            "name" : "sLast10errors",
+            "type" : "D1last"
+         },
+         {
+            "cmd2" : "16",
+            "name" : "sSol",
+            "type" : "16sol"
+         },
+         {
+            "cmd2" : "FC",
+            "name" : "sTimedate",
+            "type" : "FCtime"
+         }
+      ],
+      "getsonly539" : [
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "cmd2" : "0A05D1",
+            "name" : "party-time",
+            "type" : "8party"
+         },
+         {
+            "cmd2" : "0A0924",
+            "cmd3" : "0A0925",
+            "name" : "sBoostDHWTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "0A0928",
+            "cmd3" : "0A0929",
+            "name" : "sBoostHCTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "0A069B",
+            "name" : "sComprRelPower",
+            "type" : "1clean",
+            "unit" : "%"
+         },
+         {
+            "cmd2" : "0A069D",
+            "name" : "sComprRotLimit",
+            "type" : "1clean",
+            "unit" : "Hz"
+         },
+         {
+            "cmd2" : "0A069C",
+            "name" : "sComprRotUnlimit",
+            "type" : "1clean",
+            "unit" : "Hz"
+         },
+         {
+            "cmd2" : "F2",
+            "name" : "sControl",
+            "type" : "F2ctrl"
+         },
+         {
+            "cmd2" : "0A0648",
+            "cmd3" : "0A0649",
+            "name" : "sCoolHCTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "F3",
+            "name" : "sDHW",
+            "type" : "F3dhw"
+         },
+         {
+            "cmd2" : "0B0264",
+            "name" : "sDewPointHC1",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "cmd2" : "0C0264",
+            "name" : "sDewPointHC2",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "cmd2" : "0A0176",
+            "name" : "sDisplay",
+            "type" : "0A0176Dis"
+         },
+         {
+            "cmd2" : "0A091A",
+            "cmd3" : "0A091B",
+            "name" : "sElectrDHWDay",
+            "type" : "1clean",
+            "unit" : "Wh"
+         },
+         {
+            "cmd2" : "0A091C",
+            "cmd3" : "0A091D",
+            "name" : "sElectrDHWTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "0A091E",
+            "cmd3" : "0A091F",
+            "name" : "sElectrHCDay",
+            "type" : "1clean",
+            "unit" : "Wh"
+         },
+         {
+            "cmd2" : "0A0920",
+            "cmd3" : "0A0921",
+            "name" : "sElectrHCTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "E8",
+            "name" : "sFan",
+            "type" : "E8fan"
+         },
+         {
+            "cmd2" : "FD",
+            "name" : "sFirmware",
+            "type" : "FDfirm"
+         },
+         {
+            "cmd2" : "FE",
+            "name" : "sFirmware-Id",
+            "type" : "FEfirmId"
+         },
+         {
+            "cmd2" : "0A033B",
+            "name" : "sFlowRate",
+            "type" : "1clean",
+            "unit" : "cl/min"
+         },
+         {
+            "cmd2" : "FB",
+            "name" : "sGlobal",
+            "type" : "FBglob"
+         },
+         {
+            "cmd2" : "F4",
+            "name" : "sHC1",
+            "type" : "F4hc1"
+         },
+         {
+            "cmd2" : "F5",
+            "name" : "sHC2",
+            "type" : "F5hc2"
+         },
+         {
+            "cmd2" : "0A092A",
+            "cmd3" : "0A092B",
+            "name" : "sHeatDHWDay",
+            "type" : "1clean",
+            "unit" : "Wh"
+         },
+         {
+            "cmd2" : "0A092C",
+            "cmd3" : "0A092D",
+            "name" : "sHeatDHWTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "0A092E",
+            "cmd3" : "0A092F",
+            "name" : "sHeatHCDay",
+            "type" : "1clean",
+            "unit" : "Wh"
+         },
+         {
+            "cmd2" : "0A0930",
+            "cmd3" : "0A0931",
+            "name" : "sHeatHCTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "0A03AE",
+            "cmd3" : "0A03AF",
+            "name" : "sHeatRecoveredDay",
+            "type" : "1clean",
+            "unit" : "Wh"
+         },
+         {
+            "cmd2" : "0A03B0",
+            "cmd3" : "0A03B1",
+            "name" : "sHeatRecoveredTotal",
+            "type" : "1clean",
+            "unit" : "kWh"
+         },
+         {
+            "cmd2" : "0A069A",
+            "name" : "sHeatingRelPower",
+            "type" : "1clean",
+            "unit" : "%"
+         },
+         {
+            "cmd2" : "09",
+            "name" : "sHistory",
+            "type" : "09his"
+         },
+         {
+            "cmd2" : "0A064F",
+            "name" : "sHumMaskingTime",
+            "type" : "1clean",
+            "unit" : "min"
+         },
+         {
+            "cmd2" : "0A09D1",
+            "name" : "sHumProtection",
+            "type" : "1clean"
+         },
+         {
+            "cmd2" : "0A0650",
+            "name" : "sHumThreshold",
+            "type" : "1clean",
+            "unit" : "%"
+         },
+         {
+            "cmd2" : "D1",
+            "name" : "sLast10errors",
+            "type" : "D1last"
+         },
+         {
+            "cmd2" : "0A06A5",
+            "name" : "sOutputIncrease",
+            "type" : "1clean",
+            "unit" : "%"
+         },
+         {
+            "cmd2" : "0A06A4",
+            "name" : "sOutputReduction",
+            "type" : "1clean",
+            "unit" : "%"
+         },
+         {
+            "cmd2" : "0A09D3",
+            "name" : "sSetHumidityMax",
+            "type" : "1clean",
+            "unit" : "%"
+         },
+         {
+            "cmd2" : "0A09D2",
+            "name" : "sSetHumidityMin",
+            "type" : "1clean",
+            "unit" : "%"
+         },
+         {
+            "cmd2" : "16",
+            "name" : "sSol",
+            "type" : "16sol"
+         },
+         {
+            "cmd2" : "FC",
+            "name" : "sTimedate",
+            "type" : "FCtime"
+         }
+      ],
+      "sets206" : [
+         {
+            "argMax" : "30",
+            "argMin" : "10",
+            "name" : "p01RoomTempDay",
+            "parent" : "p01-p12",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "30",
+            "argMin" : "10",
+            "name" : "p02RoomTempNight",
+            "parent" : "p01-p12",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "30",
+            "argMin" : "10",
+            "name" : "p03RoomTempStandby",
+            "parent" : "p01-p12",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "55",
+            "argMin" : "10",
+            "name" : "p04DHWsetTempDay",
+            "parent" : "p01-p12",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "55",
+            "argMin" : "10",
+            "name" : "p05DHWsetTempNight",
+            "parent" : "p01-p12",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "55",
+            "argMin" : "10",
+            "name" : "p06DHWsetTempStandby",
+            "parent" : "p01-p12",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0",
+            "name" : "p07FanStageDay",
+            "parent" : "p01-p12",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0",
+            "name" : "p08FanStageNight",
+            "parent" : "p01-p12",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0",
+            "name" : "p09FanStageStandby",
+            "parent" : "p01-p12",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "65",
+            "argMin" : "10",
+            "name" : "p10HCTempManual",
+            "parent" : "p01-p12",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "65",
+            "argMin" : "10",
+            "name" : "p11DHWsetTempManual",
+            "parent" : "p01-p12",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0",
+            "name" : "p12FanStageManual",
+            "parent" : "p01-p12",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0",
+            "name" : "p13GradientHC1",
+            "parent" : "pHeat1",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "20",
+            "argMin" : "0",
+            "name" : "p14LowEndHC1",
+            "parent" : "pHeat1",
+            "type" : "pclean",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "0",
+            "name" : "p15RoomInfluenceHC1",
+            "parent" : "pHeat1",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0",
+            "name" : "p16GradientHC2",
+            "parent" : "pHeat1",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "0",
+            "name" : "p17LowEndHC2",
+            "parent" : "pHeat1",
+            "type" : "pclean",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "0",
+            "name" : "p18RoomInfluenceHC2",
+            "parent" : "pHeat1",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "100",
+            "argMin" : "0",
+            "name" : "p19FlowProportionHC1",
+            "parent" : "pHeat1",
+            "type" : "pclean",
+            "unit" : "%"
+         },
+         {
+            "argMax" : "100",
+            "argMin" : "0",
+            "name" : "p20FlowProportionHC2",
+            "parent" : "pHeat1",
+            "type" : "pclean",
+            "unit" : "%"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "0",
+            "name" : "p21Hyst1",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "0",
+            "name" : "p22Hyst2",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0",
+            "name" : "p23Hyst3",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0",
+            "name" : "p24Hyst4",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0",
+            "name" : "p25Hyst5",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "1",
+            "name" : "p29HystAsymmetry",
+            "parent" : "pHeat2",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "999",
+            "argMin" : "10",
+            "name" : "p30integralComponent",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "Kmin"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "2",
+            "name" : "p32HystDHW",
+            "parent" : "pDHW",
+            "type" : "pclean",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "240",
+            "argMin" : "0",
+            "name" : "p33BoosterTimeoutDHW",
+            "parent" : "pDHW",
+            "type" : "pclean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "-10",
+            "name" : "p34TempLimitBoostDHW",
+            "parent" : "pDHW",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "30",
+            "argMin" : "3",
+            "name" : "p35PasteurisationInterval",
+            "parent" : "pDHW",
+            "type" : "pclean",
+            "unit" : "Days"
+         },
+         {
+            "argMax" : "12",
+            "argMin" : "6",
+            "name" : "p36MaxDurationDHWLoad",
+            "parent" : "pDHW",
+            "type" : "pclean",
+            "unit" : "h"
+         },
+         {
+            "argMax" : "250",
+            "argMin" : "60",
+            "name" : "p37Fanstage1AirflowInlet",
+            "parent" : "pFan",
+            "type" : "pclean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "250",
+            "argMin" : "60",
+            "name" : "p38Fanstage2AirflowInlet",
+            "parent" : "pFan",
+            "type" : "pclean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "250",
+            "argMin" : "60",
+            "name" : "p39Fanstage3AirflowInlet",
+            "parent" : "pFan",
+            "type" : "pclean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "250",
+            "argMin" : "60",
+            "name" : "p40Fanstage1AirflowOutlet",
+            "parent" : "pFan",
+            "type" : "pclean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "250",
+            "argMin" : "60",
+            "name" : "p41Fanstage2AirflowOutlet",
+            "parent" : "pFan",
+            "type" : "pclean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "250",
+            "argMin" : "60",
+            "name" : "p42Fanstage3AirflowOutlet",
+            "parent" : "pFan",
+            "type" : "pclean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "1000",
+            "argMin" : "0",
+            "name" : "p43UnschedVent3",
+            "parent" : "pFan",
+            "type" : "pclean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "1000",
+            "argMin" : "0",
+            "name" : "p44UnschedVent2",
+            "parent" : "pFan",
+            "type" : "pclean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "1000",
+            "argMin" : "0",
+            "name" : "p45UnschedVent1",
+            "parent" : "pFan",
+            "type" : "pclean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "1000",
+            "argMin" : "0",
+            "name" : "p46UnschedVent0",
+            "parent" : "pFan",
+            "type" : "pclean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "20",
+            "argMin" : "0",
+            "name" : "p47CompressorRestartDelay",
+            "parent" : "pDefrostEva",
+            "type" : "pclean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "100",
+            "argMin" : "0",
+            "name" : "p48MainFanSpeed",
+            "parent" : "pDefrostEva",
+            "type" : "pclean",
+            "unit" : "%"
+         },
+         {
+            "argMax" : "24",
+            "argMin" : "10",
+            "name" : "p49SummerModeTemp",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "1",
+            "name" : "p50SummerModeHysteresis",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "24",
+            "argMin" : "1",
+            "name" : "p54MinPumpCycles",
+            "parent" : "pCircPump",
+            "type" : "pclean",
+            "unit" : "/Day"
+         },
+         {
+            "argMax" : "288",
+            "argMin" : "25",
+            "name" : "p55MaxPumpCycles",
+            "parent" : "pCircPump",
+            "type" : "pclean",
+            "unit" : "/Day"
+         },
+         {
+            "argMax" : "20",
+            "argMin" : "0",
+            "name" : "p56OutTempMaxPumpCycles",
+            "parent" : "pCircPump",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "25",
+            "argMin" : "0",
+            "name" : "p57OutTempMinPumpCycles",
+            "parent" : "pCircPump",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "120",
+            "argMin" : "0",
+            "name" : "p58SuppressTempCaptPumpStart",
+            "parent" : "pCircPump",
+            "type" : "pclean",
+            "unit" : "s"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "p75PassiveCooling",
+            "parent" : "pFan",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "24",
+            "argMin" : "0",
+            "name" : "p77OutTempFilterTime",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "h"
+         },
+         {
+            "argMax" : "20",
+            "argMin" : "-10",
+            "name" : "p78DualModePoint",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "60",
+            "argMin" : "0",
+            "name" : "p79BoosterTimeoutHC",
+            "parent" : "pHeat2",
+            "type" : "pclean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "p80EnableSolar",
+            "parent" : "pSolar",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "31",
+            "argMin" : "1",
+            "name" : "pClockDay",
+            "parent" : "sTimedate",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23",
+            "argMin" : "0",
+            "name" : "pClockHour",
+            "parent" : "sTimedate",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "59",
+            "argMin" : "0",
+            "name" : "pClockMinutes",
+            "parent" : "sTimedate",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "12",
+            "argMin" : "1",
+            "name" : "pClockMonth",
+            "parent" : "sTimedate",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "20",
+            "argMin" : "12",
+            "name" : "pClockYear",
+            "parent" : "sTimedate",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progDHWEnable",
+            "parent" : "pDHWProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "name" : "progDHWEndTime",
+            "parent" : "pDHWProg",
+            "type" : "ptime"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progDHWFriday",
+            "parent" : "pDHWProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progDHWMonday",
+            "parent" : "pDHWProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progDHWSaturday",
+            "parent" : "pDHWProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "name" : "progDHWStartTime",
+            "parent" : "pDHWProg",
+            "type" : "ptime"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progDHWSunday",
+            "parent" : "pDHWProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progDHWThursday",
+            "parent" : "pDHWProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progDHWTuesday",
+            "parent" : "pDHWProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progDHWWednesday",
+            "parent" : "pDHWProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN1Enable",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "name" : "progFAN1EndTime",
+            "parent" : "pFanProg",
+            "type" : "ptime"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN1Friday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN1Monday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN1Saturday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "name" : "progFAN1StartTime",
+            "parent" : "pFanProg",
+            "type" : "ptime"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN1Sunday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN1Thursday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN1Tuesday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN1Wednesday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN2Enable",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "name" : "progFAN2EndTime",
+            "parent" : "pFanProg",
+            "type" : "ptime"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN2Friday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN2Monday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN2Saturday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "name" : "progFAN2StartTime",
+            "parent" : "pFanProg",
+            "type" : "ptime"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN2Sunday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN2Thursday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN2Tuesday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progFAN2Wednesday",
+            "parent" : "pFanProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC1Enable",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "name" : "progHC1EndTime",
+            "parent" : "pHeatProg",
+            "type" : "ptime"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC1Friday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC1Monday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC1Saturday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "name" : "progHC1StartTime",
+            "parent" : "pHeatProg",
+            "type" : "ptime"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC1Sunday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC1Thursday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC1Tuesday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC1Wednesday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC2Enable",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "name" : "progHC2EndTime",
+            "parent" : "pHeatProg",
+            "type" : "ptime"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC2Friday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC2Monday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC2Saturday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "name" : "progHC2StartTime",
+            "parent" : "pHeatProg",
+            "type" : "ptime"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC2Sunday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC2Thursday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC2Tuesday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "name" : "progHC2Wednesday",
+            "parent" : "pHeatProg",
+            "type" : "pclean"
+         }
+      ],
+      "sets439539common" : [
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0B0005",
+            "name" : "p01RoomTempDayHC1",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0B0569",
+            "name" : "p01RoomTempDayHC1SummerMode",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0C0005",
+            "name" : "p01RoomTempDayHC2",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0C0569",
+            "name" : "p01RoomTempDayHC2SummerMode",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0B0008",
+            "name" : "p02RoomTempNightHC1",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0B056B",
+            "name" : "p02RoomTempNightHC1SummerMode",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0C0008",
+            "name" : "p02RoomTempNightHC2",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0C056B",
+            "name" : "p02RoomTempNightHC2SummerMode",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0B013D",
+            "name" : "p03RoomTempStandbyHC1",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0B056A",
+            "name" : "p03RoomTempStandbyHC1SummerMode",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0C013D",
+            "name" : "p03RoomTempStandbyHC2",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "32",
+            "argMin" : "12",
+            "cmd2" : "0C056A",
+            "name" : "p03RoomTempStandbyHC2SummerMode",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "55",
+            "argMin" : "10",
+            "cmd2" : "0A0013",
+            "name" : "p04DHWsetDayTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "55",
+            "argMin" : "10",
+            "cmd2" : "0A05BF",
+            "name" : "p05DHWsetNightTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "55",
+            "argMin" : "10",
+            "cmd2" : "0A0581",
+            "name" : "p06DHWsetStandbyTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0",
+            "cmd2" : "0A056C",
+            "name" : "p07FanStageDay",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0",
+            "cmd2" : "0A056D",
+            "name" : "p08FanStageNight",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0",
+            "cmd2" : "0A056F",
+            "name" : "p09FanStageStandby",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "55",
+            "argMin" : "10",
+            "cmd2" : "0A0580",
+            "name" : "p11DHWsetManualTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0.1",
+            "cmd2" : "0B010E",
+            "name" : "p13GradientHC1",
+            "type" : "6gradient"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "0",
+            "cmd2" : "0B059E",
+            "name" : "p14LowEndHC1",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "100",
+            "argMin" : "0",
+            "cmd2" : "0B010F",
+            "name" : "p15RoomInfluenceHC1",
+            "type" : "0clean",
+            "unit" : "%"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0.1",
+            "cmd2" : "0C010E",
+            "name" : "p16GradientHC2",
+            "type" : "6gradient"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "0",
+            "cmd2" : "0C059E",
+            "name" : "p17LowEndHC2",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "100",
+            "argMin" : "0",
+            "cmd2" : "0C010F",
+            "name" : "p18RoomInfluenceHC2",
+            "type" : "0clean",
+            "unit" : "%"
+         },
+         {
+            "argMax" : "100",
+            "argMin" : "0",
+            "cmd2" : "0B059D",
+            "name" : "p19FlowProportionHC1",
+            "type" : "1clean",
+            "unit" : "%"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "0",
+            "cmd2" : "0A05C0",
+            "name" : "p21Hyst1",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "0",
+            "cmd2" : "0A05C1",
+            "name" : "p22Hyst2",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0",
+            "cmd2" : "0A05C2",
+            "name" : "p23Hyst3",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0",
+            "cmd2" : "0A05C3",
+            "name" : "p24Hyst4",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0",
+            "cmd2" : "0A05C4",
+            "name" : "p25Hyst5",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "1",
+            "cmd2" : "0A05C5",
+            "name" : "p29HystAsymmetry",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "999",
+            "argMin" : "10",
+            "cmd2" : "0A0162",
+            "name" : "p30integralComponent",
+            "type" : "1clean",
+            "unit" : "Kmin"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0",
+            "cmd2" : "0A059F",
+            "name" : "p31MaxBoosterStgHtg",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "0",
+            "cmd2" : "0A0140",
+            "name" : "p32HystDHW",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "200",
+            "argMin" : "0",
+            "cmd2" : "0A0588",
+            "name" : "p33BoosterTimeoutDHW",
+            "type" : "1clean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "10",
+            "argMin" : "-10",
+            "cmd2" : "0A0589",
+            "name" : "p34BoosterDHWTempAct",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "30",
+            "argMin" : "1",
+            "cmd2" : "0A0586",
+            "name" : "p35PasteurisationInterval",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "65",
+            "argMin" : "10",
+            "cmd2" : "0A0587",
+            "name" : "p35PasteurisationTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "12",
+            "argMin" : "6",
+            "cmd2" : "0A0180",
+            "name" : "p36DHWMaxTime",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "300",
+            "argMin" : "50",
+            "cmd2" : "0A0576",
+            "name" : "p37Fanstage1AirflowInlet",
+            "type" : "1clean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "300",
+            "argMin" : "50",
+            "cmd2" : "0A0577",
+            "name" : "p38Fanstage2AirflowInlet",
+            "type" : "1clean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "300",
+            "argMin" : "50",
+            "cmd2" : "0A0578",
+            "name" : "p39Fanstage3AirflowInlet",
+            "type" : "1clean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "300",
+            "argMin" : "50",
+            "cmd2" : "0A0579",
+            "name" : "p40Fanstage1AirflowOutlet",
+            "type" : "1clean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "300",
+            "argMin" : "50",
+            "cmd2" : "0A057A",
+            "name" : "p41Fanstage2AirflowOutlet",
+            "type" : "1clean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "300",
+            "argMin" : "50",
+            "cmd2" : "0A057B",
+            "name" : "p42Fanstage3AirflowOutlet",
+            "type" : "1clean",
+            "unit" : "m3/h"
+         },
+         {
+            "argMax" : "1000",
+            "argMin" : "0",
+            "cmd2" : "0A0574",
+            "name" : "p43UnschedVent3",
+            "type" : "1clean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "1000",
+            "argMin" : "0",
+            "cmd2" : "0A0573",
+            "name" : "p44UnschedVent2",
+            "type" : "1clean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "1000",
+            "argMin" : "0",
+            "cmd2" : "0A0572",
+            "name" : "p45UnschedVent1",
+            "type" : "1clean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "1000",
+            "argMin" : "0",
+            "cmd2" : "0A0571",
+            "name" : "p46UnschedVent0",
+            "type" : "1clean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "24",
+            "argMin" : "10",
+            "cmd2" : "0A0116",
+            "name" : "p49SummerModeTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0.5",
+            "cmd2" : "0A05A2",
+            "name" : "p50SummerModeHysteresis",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "24",
+            "argMin" : "1",
+            "cmd2" : "0A05B8",
+            "name" : "p54MinPumpCycles",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "288",
+            "argMin" : "25",
+            "cmd2" : "0A05B7",
+            "name" : "p55MaxPumpCycles",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "20",
+            "argMin" : "0",
+            "cmd2" : "0A05B9",
+            "name" : "p56OutTempMaxPumpCycles",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "25",
+            "argMin" : "0",
+            "cmd2" : "0A05BA",
+            "name" : "p57OutTempMinPumpCycles",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "120",
+            "argMin" : "0",
+            "cmd2" : "0A0611",
+            "name" : "p58SuppressTempCaptPumpStart",
+            "type" : "1clean",
+            "unit" : "s"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "-5",
+            "cmd2" : "0A0109",
+            "name" : "p76RoomThermCorrection",
+            "type" : "4temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "24",
+            "argMin" : "1",
+            "cmd2" : "0A010C",
+            "name" : "p77OutThermFilterTime",
+            "type" : "0clean",
+            "unit" : "h"
+         },
+         {
+            "argMax" : "20",
+            "argMin" : "-10",
+            "cmd2" : "0A01AC",
+            "name" : "p78DualModePoint",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "60",
+            "argMin" : "0",
+            "cmd2" : "0A05A0",
+            "name" : "p79BoosterTimeoutHC",
+            "type" : "1clean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "cmd2" : "0A03C1",
+            "name" : "p80EnableSolar",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "75",
+            "argMin" : "10",
+            "cmd2" : "0A05BE",
+            "name" : "p83DHWsetSolarTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "50",
+            "argMin" : "0",
+            "cmd2" : "0A057E",
+            "name" : "p85DefrStartThreshold",
+            "type" : "1clean",
+            "unit" : "%"
+         },
+         {
+            "argMax" : "100",
+            "argMin" : "0",
+            "cmd2" : "0A057F",
+            "name" : "p85FilterSpeed",
+            "type" : "1clean",
+            "unit" : "%"
+         },
+         {
+            "argMax" : "250",
+            "argMin" : "60",
+            "cmd2" : "0A057D",
+            "name" : "p85MaxDefrostDur",
+            "type" : "1clean",
+            "unit" : "min"
+         },
+         {
+            "argMax" : "30",
+            "argMin" : "-20",
+            "cmd2" : "0A05A3",
+            "name" : "p86OutTempCorrection",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "cmd2" : "0A058D",
+            "name" : "p89DHWeco",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "75",
+            "argMin" : "10",
+            "cmd2" : "0A058C",
+            "name" : "p99DHWmaxFlowTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0",
+            "cmd2" : "0A0570",
+            "name" : "p99FanStageParty",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "30",
+            "argMin" : "10",
+            "cmd2" : "0A05B3",
+            "name" : "p99FrostProtectionBoost",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "20",
+            "argMin" : "0",
+            "cmd2" : "0A05B4",
+            "name" : "p99FrostProtectionCancel",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "75",
+            "argMin" : "10",
+            "cmd2" : "0A0027",
+            "name" : "p99HC1maxFlowTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0",
+            "cmd2" : "0A05DD",
+            "name" : "p99startUnschedVent",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "31",
+            "argMin" : "1",
+            "cmd2" : "0A0122",
+            "name" : "pClockDay",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "23",
+            "argMin" : "0",
+            "cmd2" : "0A0125",
+            "name" : "pClockHour",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "59",
+            "argMin" : "0",
+            "cmd2" : "0A0126",
+            "name" : "pClockMinutes",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "12",
+            "argMin" : "1",
+            "cmd2" : "0A0123",
+            "name" : "pClockMonth",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "20",
+            "argMin" : "12",
+            "cmd2" : "0A0124",
+            "name" : "pClockYear",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "31",
+            "argMin" : "1",
+            "cmd2" : "0A011B",
+            "name" : "pHolidayBeginDay",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "12",
+            "argMin" : "1",
+            "cmd2" : "0A011C",
+            "name" : "pHolidayBeginMonth",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "cmd2" : "0A05D3",
+            "name" : "pHolidayBeginTime",
+            "type" : "9holy"
+         },
+         {
+            "argMax" : "30",
+            "argMin" : "12",
+            "cmd2" : "0A011D",
+            "name" : "pHolidayBeginYear",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "31",
+            "argMin" : "1",
+            "cmd2" : "0A011E",
+            "name" : "pHolidayEndDay",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "12",
+            "argMin" : "1",
+            "cmd2" : "0A011F",
+            "name" : "pHolidayEndMonth",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "23:59",
+            "argMin" : "00:00",
+            "cmd2" : "0A05D4",
+            "name" : "pHolidayEndTime",
+            "type" : "9holy"
+         },
+         {
+            "argMax" : "30",
+            "argMin" : "12",
+            "cmd2" : "0A0120",
+            "name" : "pHolidayEndYear",
+            "type" : "0clean"
+         },
+         {
+            "cmd2" : "0A0112",
+            "name" : "pOpMode",
+            "type" : "2opmode"
+         },
+         {
+            "argMax" : "4",
+            "argMin" : "0",
+            "cmd2" : "0A057C",
+            "name" : "pOvenFireplace",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1750",
+            "name" : "programDHW_Fr_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1751",
+            "name" : "programDHW_Fr_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1752",
+            "name" : "programDHW_Fr_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1780",
+            "name" : "programDHW_Mo-Fr_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1781",
+            "name" : "programDHW_Mo-Fr_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1782",
+            "name" : "programDHW_Mo-Fr_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A17A0",
+            "name" : "programDHW_Mo-So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A17A1",
+            "name" : "programDHW_Mo-So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A17A2",
+            "name" : "programDHW_Mo-So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1710",
+            "name" : "programDHW_Mo_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1711",
+            "name" : "programDHW_Mo_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1712",
+            "name" : "programDHW_Mo_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1790",
+            "name" : "programDHW_Sa-So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1791",
+            "name" : "programDHW_Sa-So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1792",
+            "name" : "programDHW_Sa-So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1760",
+            "name" : "programDHW_Sa_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1761",
+            "name" : "programDHW_Sa_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1762",
+            "name" : "programDHW_Sa_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1770",
+            "name" : "programDHW_So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1771",
+            "name" : "programDHW_So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1772",
+            "name" : "programDHW_So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1740",
+            "name" : "programDHW_Th_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1741",
+            "name" : "programDHW_Th_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1742",
+            "name" : "programDHW_Th_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1720",
+            "name" : "programDHW_Tu_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1721",
+            "name" : "programDHW_Tu_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1722",
+            "name" : "programDHW_Tu_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1730",
+            "name" : "programDHW_We_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1731",
+            "name" : "programDHW_We_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1732",
+            "name" : "programDHW_We_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D50",
+            "name" : "programFan_Fr_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D51",
+            "name" : "programFan_Fr_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D52",
+            "name" : "programFan_Fr_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D80",
+            "name" : "programFan_Mo-Fr_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D81",
+            "name" : "programFan_Mo-Fr_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D82",
+            "name" : "programFan_Mo-Fr_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1DA0",
+            "name" : "programFan_Mo-So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1DA1",
+            "name" : "programFan_Mo-So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1DA2",
+            "name" : "programFan_Mo-So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D10",
+            "name" : "programFan_Mo_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D11",
+            "name" : "programFan_Mo_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D12",
+            "name" : "programFan_Mo_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D90",
+            "name" : "programFan_Sa-So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D91",
+            "name" : "programFan_Sa-So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D92",
+            "name" : "programFan_Sa-So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D60",
+            "name" : "programFan_Sa_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D61",
+            "name" : "programFan_Sa_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D62",
+            "name" : "programFan_Sa_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D70",
+            "name" : "programFan_So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D71",
+            "name" : "programFan_So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D72",
+            "name" : "programFan_So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D40",
+            "name" : "programFan_Th_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D41",
+            "name" : "programFan_Th_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D42",
+            "name" : "programFan_Th_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D20",
+            "name" : "programFan_Tu_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D21",
+            "name" : "programFan_Tu_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D22",
+            "name" : "programFan_Tu_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D30",
+            "name" : "programFan_We_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D31",
+            "name" : "programFan_We_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0A1D32",
+            "name" : "programFan_We_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1450",
+            "name" : "programHC1_Fr_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1451",
+            "name" : "programHC1_Fr_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1452",
+            "name" : "programHC1_Fr_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1480",
+            "name" : "programHC1_Mo-Fr_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1481",
+            "name" : "programHC1_Mo-Fr_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1482",
+            "name" : "programHC1_Mo-Fr_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B14A0",
+            "name" : "programHC1_Mo-So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B14A1",
+            "name" : "programHC1_Mo-So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B14A2",
+            "name" : "programHC1_Mo-So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1410",
+            "name" : "programHC1_Mo_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1411",
+            "name" : "programHC1_Mo_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1412",
+            "name" : "programHC1_Mo_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1490",
+            "name" : "programHC1_Sa-So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1491",
+            "name" : "programHC1_Sa-So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1492",
+            "name" : "programHC1_Sa-So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1460",
+            "name" : "programHC1_Sa_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1461",
+            "name" : "programHC1_Sa_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1462",
+            "name" : "programHC1_Sa_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1470",
+            "name" : "programHC1_So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1471",
+            "name" : "programHC1_So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1472",
+            "name" : "programHC1_So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1440",
+            "name" : "programHC1_Th_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1441",
+            "name" : "programHC1_Th_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1442",
+            "name" : "programHC1_Th_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1420",
+            "name" : "programHC1_Tu_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1421",
+            "name" : "programHC1_Tu_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1422",
+            "name" : "programHC1_Tu_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1430",
+            "name" : "programHC1_We_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1431",
+            "name" : "programHC1_We_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0B1432",
+            "name" : "programHC1_We_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1550",
+            "name" : "programHC2_Fr_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1551",
+            "name" : "programHC2_Fr_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1552",
+            "name" : "programHC2_Fr_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1580",
+            "name" : "programHC2_Mo-Fr_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1581",
+            "name" : "programHC2_Mo-Fr_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1582",
+            "name" : "programHC2_Mo-Fr_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C15A0",
+            "name" : "programHC2_Mo-So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C15A1",
+            "name" : "programHC2_Mo-So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C15A2",
+            "name" : "programHC2_Mo-So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1510",
+            "name" : "programHC2_Mo_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1511",
+            "name" : "programHC2_Mo_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1512",
+            "name" : "programHC2_Mo_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1590",
+            "name" : "programHC2_Sa-So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1591",
+            "name" : "programHC2_Sa-So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1592",
+            "name" : "programHC2_Sa-So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1560",
+            "name" : "programHC2_Sa_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1561",
+            "name" : "programHC2_Sa_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1562",
+            "name" : "programHC2_Sa_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1570",
+            "name" : "programHC2_So_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1571",
+            "name" : "programHC2_So_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1572",
+            "name" : "programHC2_So_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1540",
+            "name" : "programHC2_Th_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1541",
+            "name" : "programHC2_Th_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1542",
+            "name" : "programHC2_Th_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1520",
+            "name" : "programHC2_Tu_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1521",
+            "name" : "programHC2_Tu_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1522",
+            "name" : "programHC2_Tu_2",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1530",
+            "name" : "programHC2_We_0",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1531",
+            "name" : "programHC2_We_1",
+            "type" : "7prog"
+         },
+         {
+            "argMax" : "24:00",
+            "argMin" : "00:00",
+            "cmd2" : "0C1532",
+            "name" : "programHC2_We_2",
+            "type" : "7prog"
+         }
+      ],
+      "sets439only" : [
+         {
+            "argMax" : "2",
+            "argMin" : "0",
+            "cmd2" : "0A0575",
+            "name" : "p75passiveCooling",
+            "type" : "1clean"
+         }
+      ],
+      "sets539only" : [
+         {
+            "argMax" : "4",
+            "argMin" : "0",
+            "cmd2" : "0A0575",
+            "name" : "p75passiveCooling",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0.5",
+            "cmd2" : "0B0583",
+            "name" : "p99CoolingHC1HysterFlowTemp",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0.5",
+            "cmd2" : "0B0584",
+            "name" : "p99CoolingHC1HysterRoomTemp",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "27",
+            "argMin" : "12",
+            "cmd2" : "0B0582",
+            "name" : "p99CoolingHC1SetTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "cmd2" : "0B0287",
+            "name" : "p99CoolingHC1Switch",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "5",
+            "argMin" : "0.5",
+            "cmd2" : "0C0583",
+            "name" : "p99CoolingHC2HysterFlowTemp",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "3",
+            "argMin" : "0.5",
+            "cmd2" : "0C0584",
+            "name" : "p99CoolingHC2HysterRoomTemp",
+            "type" : "5temp",
+            "unit" : "K"
+         },
+         {
+            "argMax" : "27",
+            "argMin" : "12",
+            "cmd2" : "0C0582",
+            "name" : "p99CoolingHC2SetTemp",
+            "type" : "5temp",
+            "unit" : "°C"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "cmd2" : "0C0287",
+            "name" : "p99CoolingHC2Switch",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "100",
+            "argMin" : "0",
+            "cmd2" : "0A02CC",
+            "name" : "p99PumpRateDHW",
+            "type" : "5temp",
+            "unit" : "%"
+         },
+         {
+            "argMax" : "100",
+            "argMin" : "0",
+            "cmd2" : "0A02CB",
+            "name" : "p99PumpRateHC",
+            "type" : "5temp",
+            "unit" : "%"
+         }
+      ],
+      "setsX39technician" : [
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "cmd2" : "0A0653",
+            "name" : "zControlValveDHW",
+            "type" : "1clean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "cmd2" : "0A0056",
+            "name" : "zPumpDHW",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "1",
+            "argMin" : "0",
+            "cmd2" : "0A0052",
+            "name" : "zPumpHC",
+            "type" : "0clean"
+         },
+         {
+            "argMax" : "0",
+            "argMin" : "0",
+            "cmd2" : "D1",
+            "name" : "zResetLast10errors",
+            "type" : "D1last"
+         }
+      ],
+      "setsonly214" : [
+         {
+            "argMax" : "0",
+            "argMin" : "0",
+            "cmd2" : "F8",
+            "name" : "ResetErrors",
+            "type" : "0clean"
+         }
+      ]
+   },
+   "layouts" : {
+      "01pxx206" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p37Fanstage1AirflowInlet",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p38Fanstage2AirflowInlet",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p39Fanstage3AirflowInlet",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p40Fanstage1AirflowOutlet",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p41Fanstage2AirflowOutlet",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p42Fanstage3AirflowOutlet",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p43UnschedVent3",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p44UnschedVent2",
+            "pos" : 32
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p45UnschedVent1",
+            "pos" : 36
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p46UnschedVent0",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p75PassiveCooling",
+            "pos" : 44
+         }
+      ],
+      "01pxx214" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p37Fanstage1AirflowInlet",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p38Fanstage2AirflowInlet",
+            "pos" : 6
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p39Fanstage3AirflowInlet",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p40Fanstage1AirflowOutlet",
+            "pos" : 10
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p41Fanstage2AirflowOutlet",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p42Fanstage3AirflowOutlet",
+            "pos" : 14
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p43UnschedVent3",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p44UnschedVent2",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p45UnschedVent1",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p46UnschedVent0",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p75PassiveCooling",
+            "pos" : 32
+         }
+      ],
+      "03pxx206" : [
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "UpTempLimitDefrostEvaporatorEnd",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "MaxTimeDefrostEvaporator",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "LimitTempCondenserElectBoost",
+            "pos" : 12
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "LimitTempCondenserDefrostTerm",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p47CompressorRestartDelay",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p48MainFanSpeed",
+            "pos" : 22
+         }
+      ],
+      "04pxx206" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "MaxDefrostDurationAAExchenger",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "DefrostStartThreshold",
+            "pos" : 6
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "VolumeFlowFilterReplacement",
+            "pos" : 10
+         }
+      ],
+      "05pxx206" : [
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p13GradientHC1",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p14LowEndHC1",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p15RoomInfluenceHC1",
+            "pos" : 12
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p16GradientHC2",
+            "pos" : 14
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p17LowEndHC2",
+            "pos" : 18
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p18RoomInfluenceHC2",
+            "pos" : 22
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p19FlowProportionHC1",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p20FlowProportionHC2",
+            "pos" : 28
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "MaxSetHeatFlowTempHC1",
+            "pos" : 32
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "MinSetHeatFlowTempHC1",
+            "pos" : 36
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "MaxSetHeatFlowTempHC2",
+            "pos" : 40
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "MinSetHeatFlowTempHC2",
+            "pos" : 44
+         }
+      ],
+      "06pxx206" : [
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p21Hyst1",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p22Hyst2",
+            "pos" : 6
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p23Hyst3",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p24Hyst4",
+            "pos" : 10
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p25Hyst5",
+            "pos" : 12
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p26Hyst6",
+            "pos" : 14
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p27Hyst7",
+            "pos" : 16
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p28Hyst8",
+            "pos" : 18
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p29HystAsymmetry",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p30integralComponent",
+            "pos" : 22
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p31MaxBoostStages",
+            "pos" : 26
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "MaxHeatFlowTemp",
+            "pos" : 28
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p49SummerModeTemp",
+            "pos" : 32
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p50SummerModeHysteresis",
+            "pos" : 36
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p77OutTempFilterTime",
+            "pos" : 40
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "p78DualModePoint",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p79BoosterTimeoutHC",
+            "pos" : 48
+         }
+      ],
+      "07pxx206" : [
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p32HystDHW",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p33BoosterTimeoutDHW",
+            "pos" : 6
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "p34TempLimitBoostDHW",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p35PasteurisationInterval",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p36MaxDurationDHWLoad",
+            "pos" : 14
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "pasteurisationTemp",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "maxBoostStagesDHW",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p84EnableDHWBuffer",
+            "pos" : 22
+         }
+      ],
+      "08pxx206" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p80EnableSolar",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p81DiffTempSolarLoading",
+            "pos" : 6
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p82DelayCompStartSolar",
+            "pos" : 10
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p84DHWTempSolarMode",
+            "pos" : 12
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "HystDiffTempSolar",
+            "pos" : 16
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "CollectLimitTempSolar",
+            "pos" : 20
+         }
+      ],
+      "09his" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "compressorHeating",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "compressorCooling",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "compressorDHW",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "boosterDHW",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "boosterHeating",
+            "pos" : 20
+         }
+      ],
+      "09his206" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "operatingHours1",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "operatingHours2",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "heatingHours",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "DHWhours",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "coolingHours",
+            "pos" : 20
+         }
+      ],
+      "0A0176Dis" : [
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "switchingProg",
+            "pos" : 11
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "compressor",
+            "pos" : 11
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "heatingHC",
+            "pos" : 11
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "heatingDHW",
+            "pos" : 10
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "boosterHC",
+            "pos" : 10
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "filterBoth",
+            "pos" : 9
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "ventStage",
+            "pos" : 9
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "pumpHC",
+            "pos" : 9
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "defrost",
+            "pos" : 9
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "filterUp",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "filterDown",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "cooling",
+            "pos" : 11
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "service",
+            "pos" : 10
+         }
+      ],
+      "0Apxx206" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p54MinPumpCycles",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p55MaxPumpCycles",
+            "pos" : 6
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p56OutTempMaxPumpCycles",
+            "pos" : 10
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p57OutTempMinPumpCycles",
+            "pos" : 14
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p58SuppressTempCaptPumpStart",
+            "pos" : 18
+         }
+      ],
+      "0Bpxx206" : [
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "progHC1StartTime",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "progHC1EndTime",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "progHC1Monday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "progHC1Tuesday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "progHC1Wednesday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "progHC1Thursday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "progHC1Friday",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "progHC1Saturday",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "progHC1Sunday",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "progHC1Enable",
+            "pos" : 14
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "progHC2StartTime",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "progHC2EndTime",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "progHC2Monday",
+            "pos" : 25
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "progHC2Tuesday",
+            "pos" : 25
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "progHC2Wednesday",
+            "pos" : 25
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "progHC2Thursday",
+            "pos" : 25
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "progHC2Friday",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "progHC2Saturday",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "progHC2Sunday",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "progHC2Enable",
+            "pos" : 26
+         }
+      ],
+      "0Cpxx206" : [
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "progDHWStartTime",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "progDHWEndTime",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "progDHWMonday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "progDHWTuesday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "progDHWWednesday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "progDHWThursday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "progDHWFriday",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "progDHWSaturday",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "progDHWSunday",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "progDHWEnable",
+            "pos" : 14
+         }
+      ],
+      "0Dpxx206" : [
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "progFAN1StartTime",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "progFAN1EndTime",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "progFAN1Monday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "progFAN1Tuesday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "progFAN1Wednesday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "progFAN1Thursday",
+            "pos" : 13
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "progFAN1Friday",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "progFAN1Saturday",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "progFAN1Sunday",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "progFAN1Enable",
+            "pos" : 14
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "progFAN2StartTime",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "progFAN2EndTime",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "progFAN2Monday",
+            "pos" : 25
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "progFAN2Tuesday",
+            "pos" : 25
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "progFAN2Wednesday",
+            "pos" : 25
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "progFAN2Thursday",
+            "pos" : 25
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "progFAN2Friday",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "progFAN2Saturday",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "progFAN2Sunday",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "progFAN2Enable",
+            "pos" : 26
+         }
+      ],
+      "0Epxx206" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p59RestartBeforeSetbackEnd",
+            "pos" : 4
+         }
+      ],
+      "0Fpxx206" : [
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "pA0DurationUntilAbsenceStart",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "pA0AbsenceDuration",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "pA0EnableAbsenceProg",
+            "pos" : 12
+         }
+      ],
+      "0clean" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "value",
+            "pos" : 8
+         }
+      ],
+      "10pxx206" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p70StartDryHeat",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p71BaseTemp",
+            "pos" : 6
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p72PeakTemp",
+            "pos" : 10
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p73TempDuration",
+            "pos" : 14
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p74TempIncrease",
+            "pos" : 18
+         }
+      ],
+      "16sol" : [
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "collectorTemp",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "dhwTemp",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "flowTemp",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 2,
+            "name" : "edSolPump",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "out",
+            "pos" : 26
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 2,
+            "name" : "status",
+            "pos" : 30
+         }
+      ],
+      "17pxx206" : [
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p01RoomTempDay",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p02RoomTempNight",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p03RoomTempStandby",
+            "pos" : 12
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p04DHWsetTempDay",
+            "pos" : 16
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p05DHWsetTempNight",
+            "pos" : 20
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p06DHWsetTempStandby",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p07FanStageDay",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p08FanStageNight",
+            "pos" : 30
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p09FanStageStandby",
+            "pos" : 32
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p10HCTempManual",
+            "pos" : 34
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p11DHWsetTempManual",
+            "pos" : 38
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "p12FanStageManual",
+            "pos" : 42
+         }
+      ],
+      "1clean" : [
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "value",
+            "pos" : 8
+         }
+      ],
+      "2opmode" : [
+         {
+            "div" : 1,
+            "kind" : "opmode",
+            "len" : 2,
+            "name" : "value",
+            "pos" : 8
+         }
+      ],
+      "4temp" : [
+         {
+            "div" : 2560,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "value",
+            "pos" : 8
+         }
+      ],
+      "5temp" : [
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "value",
+            "pos" : 8
+         }
+      ],
+      "6gradient" : [
+         {
+            "div" : 100,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "value",
+            "pos" : 8
+         }
+      ],
+      "7prog" : [
+         {
+            "div" : 1,
+            "kind" : "quater",
+            "len" : 2,
+            "name" : "start",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "quater",
+            "len" : 2,
+            "name" : "end",
+            "pos" : 10
+         }
+      ],
+      "8party" : [
+         {
+            "div" : 1,
+            "kind" : "quater",
+            "len" : 2,
+            "name" : "start",
+            "pos" : 10
+         },
+         {
+            "div" : 1,
+            "kind" : "quater",
+            "len" : 2,
+            "name" : "end",
+            "pos" : 8
+         }
+      ],
+      "9holy" : [
+         {
+            "div" : 1,
+            "kind" : "quater",
+            "len" : 2,
+            "name" : "value",
+            "pos" : 10
+         }
+      ],
+      "D1last" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "number_of_faults",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "faultmap",
+            "len" : 2,
+            "name" : "fault0CODE",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "turnhex2time",
+            "len" : 4,
+            "name" : "fault0TIME",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "turnhexdate",
+            "len" : 4,
+            "name" : "fault0DATE",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "faultmap",
+            "len" : 2,
+            "name" : "fault1CODE",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "turnhex2time",
+            "len" : 4,
+            "name" : "fault1TIME",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "turnhexdate",
+            "len" : 4,
+            "name" : "fault1DATE",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "faultmap",
+            "len" : 2,
+            "name" : "fault2CODE",
+            "pos" : 32
+         },
+         {
+            "div" : 1,
+            "kind" : "turnhex2time",
+            "len" : 4,
+            "name" : "fault2TIME",
+            "pos" : 36
+         },
+         {
+            "div" : 1,
+            "kind" : "turnhexdate",
+            "len" : 4,
+            "name" : "fault2DATE",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "faultmap",
+            "len" : 2,
+            "name" : "fault3CODE",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "turnhex2time",
+            "len" : 4,
+            "name" : "fault3TIME",
+            "pos" : 48
+         },
+         {
+            "div" : 1,
+            "kind" : "turnhexdate",
+            "len" : 4,
+            "name" : "fault3DATE",
+            "pos" : 52
+         }
+      ],
+      "D1last206" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "number_of_faults",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "faultmap",
+            "len" : 4,
+            "name" : "fault0CODE",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "fault0TIME",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hexdate",
+            "len" : 4,
+            "name" : "fault0DATE",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "faultmap",
+            "len" : 4,
+            "name" : "fault1CODE",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "fault1TIME",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "hexdate",
+            "len" : 4,
+            "name" : "fault1DATE",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "faultmap",
+            "len" : 4,
+            "name" : "fault2CODE",
+            "pos" : 32
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "fault2TIME",
+            "pos" : 36
+         },
+         {
+            "div" : 1,
+            "kind" : "hexdate",
+            "len" : 4,
+            "name" : "fault2DATE",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "faultmap",
+            "len" : 4,
+            "name" : "fault3CODE",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2time",
+            "len" : 4,
+            "name" : "fault3TIME",
+            "pos" : 48
+         },
+         {
+            "div" : 1,
+            "kind" : "hexdate",
+            "len" : 4,
+            "name" : "fault3DATE",
+            "pos" : 52
+         }
+      ],
+      "E8fan" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "inputFanSpeed",
+            "pos" : 58
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "outputFanSpeed",
+            "pos" : 60
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "pFanstageXAirflowInlet",
+            "pos" : 62
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "pFanstageXAirflowOutlet",
+            "pos" : 66
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "inputFanPower",
+            "pos" : 70
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "outputFanPower",
+            "pos" : 72
+         }
+      ],
+      "E8fan206" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "statusAFC",
+            "pos" : 4
+         },
+         {
+            "div" : 60,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "supplyFanSpeedCAL",
+            "pos" : 8
+         },
+         {
+            "div" : 60,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "exhaustFanSpeedCAL",
+            "pos" : 12
+         },
+         {
+            "div" : 100,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "supplyFanAirflowCAL",
+            "pos" : 16
+         },
+         {
+            "div" : 100,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "exhaustFanAirflowCAL",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "supplyFanSpeed",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "exhaustFanSpeed",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "supplyFanAirflowSet",
+            "pos" : 32
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "exhaustFanAirflowSet",
+            "pos" : 36
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "supplyFanSpeedTarget",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "exhaustFanSpeedTarget",
+            "pos" : 44
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "supplyFanSpeed0",
+            "pos" : 48
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "exhaustFanSpeed0",
+            "pos" : 52
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "supplyFanSpeed200",
+            "pos" : 56
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "exhaustFanSpeed200",
+            "pos" : 60
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "airflowTolerance",
+            "pos" : 64
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "airflowCalibrationInterval",
+            "pos" : 66
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "timeToCalibration",
+            "pos" : 68
+         }
+      ],
+      "EEprg206" : [
+         {
+            "div" : 1,
+            "kind" : "opmode2",
+            "len" : 2,
+            "name" : "opMode",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "opmodehc",
+            "len" : 2,
+            "name" : "ProgStateHC",
+            "pos" : 10
+         },
+         {
+            "div" : 1,
+            "kind" : "opmodehc",
+            "len" : 2,
+            "name" : "ProgStateDHW",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "opmodehc",
+            "len" : 2,
+            "name" : "ProgStateFAN",
+            "pos" : 14
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 8,
+            "name" : "BaseTimeAP0",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "StatusAP0",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 8,
+            "name" : "StartTimeAP0",
+            "pos" : 26
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 8,
+            "name" : "EndTimeAP0",
+            "pos" : 34
+         }
+      ],
+      "F2ctrl" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "heatRequest",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "heatRequest2",
+            "pos" : 6
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "hcStage",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "dhwStage",
+            "pos" : 10
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "heatStageControlModul",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "compBlockTime",
+            "pos" : 14
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "pasteurisationMode",
+            "pos" : 18
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 2,
+            "name" : "defrostEvaporator",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "boosterStage2",
+            "pos" : 22
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "solarPump",
+            "pos" : 22
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "boosterStage1",
+            "pos" : 22
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "compressor",
+            "pos" : 22
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "heatPipeValve",
+            "pos" : 23
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "diverterValve",
+            "pos" : 23
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "dhwPump",
+            "pos" : 23
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "heatingCircuitPump",
+            "pos" : 23
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "mixerOpen",
+            "pos" : 25
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "mixerClosed",
+            "pos" : 25
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 2,
+            "name" : "sensorBits1",
+            "pos" : 26
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 2,
+            "name" : "sensorBits2",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "boostBlockTimeAfterPumpStart",
+            "pos" : 30
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "boostBlockTimeAfterHD",
+            "pos" : 34
+         }
+      ],
+      "F3dhw" : [
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "dhwTemp",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outsideTemp",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "dhwSetTemp",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "compBlockTime",
+            "pos" : 16
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "out",
+            "pos" : 20
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "heatBlockTime",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "dhwBoosterStage",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "pasteurisationMode",
+            "pos" : 32
+         },
+         {
+            "div" : 1,
+            "kind" : "opmodehc",
+            "len" : 2,
+            "name" : "dhwOpMode",
+            "pos" : 34
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x36",
+            "pos" : 36
+         }
+      ],
+      "F4hc1" : [
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outsideTemp",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "x08",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "returnTemp",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "integralHeat",
+            "pos" : 16
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "flowTemp",
+            "pos" : 20
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "heatSetTemp",
+            "pos" : 24
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "heatTemp",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "somwinmode",
+            "len" : 2,
+            "name" : "seasonMode",
+            "pos" : 38
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "integralSwitch",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "opmodehc",
+            "len" : 2,
+            "name" : "hcOpMode",
+            "pos" : 48
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "roomSetTemp",
+            "pos" : 56
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "x60",
+            "pos" : 60
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "x64",
+            "pos" : 64
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "insideTempRC",
+            "pos" : 68
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "x72",
+            "pos" : 72
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "x76",
+            "pos" : 76
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "onHysteresisNo",
+            "pos" : 32
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "offHysteresisNo",
+            "pos" : 34
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "hcBoosterStage",
+            "pos" : 36
+         }
+      ],
+      "F4hc1214" : [
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outsideTemp",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x08",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "returnTemp",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "integralHeat",
+            "pos" : 16
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "flowTemp",
+            "pos" : 20
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "heatSetTemp",
+            "pos" : 24
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "heatTemp",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "somwinmode",
+            "len" : 2,
+            "name" : "seasonMode",
+            "pos" : 38
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "integralSwitch",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "opmodehc",
+            "len" : 2,
+            "name" : "hcOpMode",
+            "pos" : 48
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "roomSetTemp",
+            "pos" : 62
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "x60",
+            "pos" : 60
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x64",
+            "pos" : 64
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "insideTempRC",
+            "pos" : 68
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x72",
+            "pos" : 72
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x76",
+            "pos" : 76
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "onHysteresisNo",
+            "pos" : 32
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "offHysteresisNo",
+            "pos" : 34
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "hcBoosterStage",
+            "pos" : 36
+         }
+      ],
+      "F4hc1214j" : [
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outsideTemp",
+            "pos" : 4
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x08",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "returnTemp",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "integralHeat",
+            "pos" : 16
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "flowTemp",
+            "pos" : 20
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "heatSetTemp",
+            "pos" : 24
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "heatTemp",
+            "pos" : 28
+         },
+         {
+            "div" : 1,
+            "kind" : "somwinmode",
+            "len" : 2,
+            "name" : "seasonMode",
+            "pos" : 38
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "integralSwitch",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "opmodehc",
+            "len" : 2,
+            "name" : "hcOpMode",
+            "pos" : 48
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "roomSetTemp",
+            "pos" : 62
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "x50",
+            "pos" : 50
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x66",
+            "pos" : 66
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "insideTempRC",
+            "pos" : 74
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x70",
+            "pos" : 70
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x76",
+            "pos" : 78
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "onHysteresisNo",
+            "pos" : 32
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "offHysteresisNo",
+            "pos" : 34
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "hcStage",
+            "pos" : 36
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "boosterStage2",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x58",
+            "pos" : 58
+         },
+         {
+            "div" : 1,
+            "kind" : "raw",
+            "len" : 4,
+            "name" : "x54",
+            "pos" : 54
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "blockTimeAfterCompStart",
+            "pos" : 82
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "insideTemp",
+            "pos" : 86
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "solarPump",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "boosterStage1",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "compressor",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "heatPipeValve",
+            "pos" : 41
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "diverterValve",
+            "pos" : 41
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "dhwPump",
+            "pos" : 41
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "heatingCircuitPump",
+            "pos" : 41
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "mixerOpen",
+            "pos" : 43
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "mixerClosed",
+            "pos" : 43
+         }
+      ],
+      "F5hc2" : [
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outsideTemp",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "returnTemp",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "vorlaufTemp",
+            "pos" : 12
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "heatSetTemp",
+            "pos" : 16
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "heatTemp",
+            "pos" : 20
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "stellgroesse",
+            "pos" : 24
+         },
+         {
+            "div" : 1,
+            "kind" : "somwinmode",
+            "len" : 2,
+            "name" : "seasonMode",
+            "pos" : 30
+         },
+         {
+            "div" : 1,
+            "kind" : "opmodehc",
+            "len" : 2,
+            "name" : "hcOpMode",
+            "pos" : 36
+         }
+      ],
+      "F6sys206" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "userSetFanStage",
+            "pos" : 30
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "userSetFanRemainingTime",
+            "pos" : 36
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2error",
+            "len" : 8,
+            "name" : "lastErrors",
+            "pos" : 4
+         }
+      ],
+      "FBglob" : [
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outsideTemp",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "flowTemp",
+            "pos" : 12
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "returnTemp",
+            "pos" : 16
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "hotGasTemp",
+            "pos" : 20
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "dhwTemp",
+            "pos" : 24
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "flowTempHC2",
+            "pos" : 28
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "evaporatorTemp",
+            "pos" : 36
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "condenserTemp",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "mixerOpen",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "mixerClosed",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "heatPipeValve",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "diverterValve",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "dhwPump",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "heatingCircuitPump",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "solarPump",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "compressor",
+            "pos" : 47
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "boosterStage3",
+            "pos" : 46
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "boosterStage2",
+            "pos" : 46
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "boosterStage1",
+            "pos" : 46
+         },
+         {
+            "div" : 1,
+            "kind" : "nbit0",
+            "len" : 1,
+            "name" : "highPressureSensor",
+            "pos" : 49
+         },
+         {
+            "div" : 1,
+            "kind" : "nbit1",
+            "len" : 1,
+            "name" : "lowPressureSensor",
+            "pos" : 49
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "evaporatorIceMonitor",
+            "pos" : 49
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "signalAnode",
+            "pos" : 49
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "evuRelease",
+            "pos" : 48
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "ovenFireplace",
+            "pos" : 48
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "STB",
+            "pos" : 48
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "outputVentilatorPower",
+            "pos" : 50
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "inputVentilatorPower",
+            "pos" : 54
+         },
+         {
+            "div" : 10,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "mainVentilatorPower",
+            "pos" : 58
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "outputVentilatorSpeed",
+            "pos" : 62
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "inputVentilatorSpeed",
+            "pos" : 66
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "mainVentilatorSpeed",
+            "pos" : 70
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outside_tempFiltered",
+            "pos" : 74
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "relHumidity",
+            "pos" : 78
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "dewPoint",
+            "pos" : 82
+         },
+         {
+            "div" : 100,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "P_Nd",
+            "pos" : 86
+         },
+         {
+            "div" : 100,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "P_Hd",
+            "pos" : 90
+         },
+         {
+            "div" : 1,
+            "kind" : "esp_mant",
+            "len" : 8,
+            "name" : "actualPower_Qc",
+            "pos" : 94
+         },
+         {
+            "div" : 1,
+            "kind" : "esp_mant",
+            "len" : 8,
+            "name" : "actualPower_Pel",
+            "pos" : 102
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "collectorTemp",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "insideTemp",
+            "pos" : 32
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "windowOpen",
+            "pos" : 47
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "quickAirVent",
+            "pos" : 48
+         },
+         {
+            "div" : 100,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "flowRate",
+            "pos" : 110
+         },
+         {
+            "div" : 100,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "p_HCw",
+            "pos" : 114
+         },
+         {
+            "div" : 100,
+            "kind" : "hex",
+            "len" : 4,
+            "name" : "humidityAirOut",
+            "pos" : 154
+         }
+      ],
+      "FBglob206" : [
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outsideTemp",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "flowTemp",
+            "pos" : 12
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "returnTemp",
+            "pos" : 16
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "hotGasTemp",
+            "pos" : 20
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "dhwTemp",
+            "pos" : 24
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "flowTempHC2",
+            "pos" : 28
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "evaporatorTemp",
+            "pos" : 36
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "condenserTemp",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "mixerOpen",
+            "pos" : 47
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "mixerClosed",
+            "pos" : 47
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "heatPipeValve",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "diverterValve",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "dhwPump",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "heatingCircuitPump",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 1,
+            "name" : "solarPump",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "compressor",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "boosterStage3",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "boosterStage2",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "boosterStage1",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "highPressureSensor",
+            "pos" : 54
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "lowPressureSensor",
+            "pos" : 54
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "evaporatorIceMonitor",
+            "pos" : 55
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "signalAnode",
+            "pos" : 54
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 1,
+            "name" : "evuRelease",
+            "pos" : 48
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "ovenFireplace",
+            "pos" : 54
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 1,
+            "name" : "STB",
+            "pos" : 48
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "outputVentilatorPower",
+            "pos" : 48
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "inputVentilatorPower",
+            "pos" : 50
+         },
+         {
+            "div" : 2.55,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "mainVentilatorPower",
+            "pos" : 52
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "outputVentilatorSpeed",
+            "pos" : 56
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "inputVentilatorSpeed",
+            "pos" : 58
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "mainVentilatorSpeed",
+            "pos" : 60
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outsideTempFiltered",
+            "pos" : 64
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 4,
+            "name" : "relHumidity",
+            "pos" : 70
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 4,
+            "name" : "dewPoint",
+            "pos" : 5
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 4,
+            "name" : "P_Nd",
+            "pos" : 5
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 4,
+            "name" : "P_Hd",
+            "pos" : 5
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 8,
+            "name" : "actualPower_Qc",
+            "pos" : 5
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 8,
+            "name" : "actualPower_Pel",
+            "pos" : 5
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "collectorTemp",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "insideTemp",
+            "pos" : 32
+         }
+      ],
+      "FBglob214" : [
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outsideTemp",
+            "pos" : 8
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "flowTemp",
+            "pos" : 12
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "returnTemp",
+            "pos" : 16
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "hotGasTemp",
+            "pos" : 20
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "dhwTemp",
+            "pos" : 24
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "flowTempHC2",
+            "pos" : 28
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "evaporatorTemp",
+            "pos" : 36
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "condenserTemp",
+            "pos" : 40
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "mixerOpen",
+            "pos" : 47
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "mixerClosed",
+            "pos" : 47
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "heatPipeValve",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "diverterValve",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "dhwPump",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "heatingCircuitPump",
+            "pos" : 45
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "solarPump",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "compressor",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "boosterStage2",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 1,
+            "name" : "boosterStage3",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "boosterStage1",
+            "pos" : 44
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "highPressureSensor",
+            "pos" : 54
+         },
+         {
+            "div" : 1,
+            "kind" : "bit2",
+            "len" : 1,
+            "name" : "lowPressureSensor",
+            "pos" : 54
+         },
+         {
+            "div" : 1,
+            "kind" : "bit3",
+            "len" : 1,
+            "name" : "evaporatorIceMonitor",
+            "pos" : 55
+         },
+         {
+            "div" : 1,
+            "kind" : "bit1",
+            "len" : 1,
+            "name" : "signalAnode",
+            "pos" : 54
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 1,
+            "name" : "evuRelease",
+            "pos" : 48
+         },
+         {
+            "div" : 1,
+            "kind" : "bit0",
+            "len" : 1,
+            "name" : "ovenFireplace",
+            "pos" : 54
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 1,
+            "name" : "STB",
+            "pos" : 48
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "outputVentilatorPower",
+            "pos" : 48
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "inputVentilatorPower",
+            "pos" : 50
+         },
+         {
+            "div" : 2.55,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "mainVentilatorPower",
+            "pos" : 52
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "outputVentilatorSpeed",
+            "pos" : 56
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "inputVentilatorSpeed",
+            "pos" : 58
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "mainVentilatorSpeed",
+            "pos" : 60
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "outsideTempFiltered",
+            "pos" : 64
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 4,
+            "name" : "relHumidity",
+            "pos" : 70
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 4,
+            "name" : "dewPoint",
+            "pos" : 5
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 4,
+            "name" : "P_Nd",
+            "pos" : 5
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 4,
+            "name" : "P_Hd",
+            "pos" : 5
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 8,
+            "name" : "actualPower_Qc",
+            "pos" : 5
+         },
+         {
+            "div" : 1,
+            "kind" : "na",
+            "len" : 8,
+            "name" : "actualPower_Pel",
+            "pos" : 5
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "collectorTemp",
+            "pos" : 4
+         },
+         {
+            "div" : 10,
+            "kind" : "hex2int",
+            "len" : 4,
+            "name" : "insideTemp",
+            "pos" : 32
+         }
+      ],
+      "FCtime" : [
+         {
+            "div" : 1,
+            "kind" : "weekday",
+            "len" : 1,
+            "name" : "weekday",
+            "pos" : 5
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "hour",
+            "pos" : 6
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "min",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "sec",
+            "pos" : 10
+         },
+         {
+            "div" : 1,
+            "kind" : "year",
+            "len" : 2,
+            "name" : "year",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "month",
+            "pos" : 14
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "day",
+            "pos" : 16
+         }
+      ],
+      "FCtime206" : [
+         {
+            "div" : 1,
+            "kind" : "weekday",
+            "len" : 1,
+            "name" : "Weekday",
+            "pos" : 7
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "pClockHour",
+            "pos" : 8
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "pClockMinutes",
+            "pos" : 10
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "Sec",
+            "pos" : 12
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "pClockYear",
+            "pos" : 14
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "pClockMonth",
+            "pos" : 18
+         },
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "pClockDay",
+            "pos" : 20
+         }
+      ],
+      "FDfirm" : [
+         {
+            "div" : 1,
+            "kind" : "hexdate",
+            "len" : 4,
+            "name" : "version",
+            "pos" : 4
+         }
+      ],
+      "FEfirmId" : [
+         {
+            "div" : 1,
+            "kind" : "hex",
+            "len" : 2,
+            "name" : "HW",
+            "pos" : 30
+         },
+         {
+            "div" : 1,
+            "kind" : "swver",
+            "len" : 4,
+            "name" : "SW",
+            "pos" : 32
+         },
+         {
+            "div" : 1,
+            "kind" : "hex2ascii",
+            "len" : 22,
+            "name" : "Date",
+            "pos" : 36
+         }
+      ]
+   },
+   "maps" : {
+      "faultmap" : {
+         "0" : "n.a.",
+         "1" : "F01_AnodeFault",
+         "11" : "F11_LowPreasureSensorFault",
+         "12" : "F12_HighPreasureSensorFault",
+         "15" : "F15_DHW_TemperatureFault",
+         "17" : "F17_DefrostingDurationExceeded",
+         "2" : "F02_SafetyTempDelimiterEngaged",
+         "20" : "F20_SolarSensorFault",
+         "21" : "F21_OutsideTemperatureSensorFault",
+         "22" : "F22_HotGasTemperatureFault",
+         "23" : "F23_CondenserTemperatureSensorFault",
+         "24" : "F24_EvaporatorTemperatureSensorFault",
+         "26" : "F26_ReturnTemperatureSensorFault",
+         "28" : "F28_FlowTemperatureSensorFault",
+         "29" : "F29_DHW_TemperatureSensorFault",
+         "3" : "F03_HighPreasureGuardFault",
+         "30" : "F30_SoftwareVersionFault",
+         "31" : "F31_RAMfault",
+         "32" : "F32_EEPromFault",
+         "33" : "F33_ExtractAirHumiditySensor",
+         "34" : "F34_FlowSensor",
+         "35" : "F35_minFlowCooling",
+         "36" : "F36_MinFlowRate",
+         "37" : "F37_MinWaterPressure",
+         "4" : "F04_LowPreasureGuardFault",
+         "40" : "F40_FloatSwitch",
+         "5" : "F05_OutletFanFault",
+         "50" : "F50_SensorHeatPumpReturn",
+         "51" : "F51_SensorHeatPumpFlow",
+         "52" : "F52_SensorCondenserOutlet",
+         "6" : "F06_InletFanFault",
+         "7" : "F07_MainOutputFanFault"
+      },
+      "opmode" : {
+         "0" : "emergency",
+         "1" : "standby",
+         "11" : "automatic",
+         "14" : "manual",
+         "3" : "DAYmode",
+         "4" : "setback",
+         "5" : "DHWmode"
+      },
+      "opmode2" : {
+         "0" : "manual",
+         "1" : "automatic"
+      },
+      "opmodehc" : {
+         "1" : "normal",
+         "2" : "setback",
+         "3" : "standby",
+         "4" : "restart",
+         "5" : "restart"
+      },
+      "somwinmode" : {
+         "01" : "winter",
+         "02" : "summer"
+      },
+      "weekday" : {
+         "0" : "Monday",
+         "1" : "Tuesday",
+         "2" : "Wednesday",
+         "3" : "Thursday",
+         "4" : "Friday",
+         "5" : "Saturday",
+         "6" : "Sunday"
+      }
+   },
+   "source" : "FHEM 00_THZ.pm v0.210"
+}
