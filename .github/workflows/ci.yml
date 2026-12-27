@@ -15,7 +15,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
@@ -28,7 +28,7 @@ jobs:
     # The register tables must match what the extraction script produces.
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: |
           curl -fsSL -o 00_THZ.pm https://raw.githubusercontent.com/fhem/fhem-mirror/master/fhem/FHEM/00_THZ.pm
           perl tools/extract_tables.pl 00_THZ.pm > new.json
