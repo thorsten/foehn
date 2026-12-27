@@ -14,10 +14,15 @@ jobs:
       matrix:
         include:
           # Static binaries, so they also run on an old Raspberry Pi OS.
+          # "deb" also builds a Debian package. The 32-bit Raspberry Pi OS calls itself
+          # armhf but has to run on ARMv6, so its package comes from the Pi 1 / Zero build.
           - target: aarch64-unknown-linux-musl # Pi 3/4/5 with a 64-bit system
+            deb: true # arm64
           - target: armv7-unknown-linux-musleabihf # Pi 2/3/4 with a 32-bit system
           - target: arm-unknown-linux-musleabihf # Pi 1 / Zero
+            deb: true # armhf
           - target: x86_64-unknown-linux-musl
+            deb: true # amd64
     steps:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
@@ -32,6 +37,14 @@ jobs:
           mkdir "$name"
           cp target/${{ matrix.target }}/release/foehn README.md LICENSE config.example.toml dist/foehn.service "$name/"
           tar czf "$name.tar.gz" "$name"
+      - name: Debian package
+        if: matrix.deb
+        run: |
+          cargo install cargo-deb --locked
+          # The binary is already built and stripped by cross.
+          cargo deb --no-build --no-strip --target ${{ matrix.target }} --output .
       - uses: softprops/action-gh-release@v2
         with:
-          files: foehn-*.tar.gz
+          files: |
+            foehn-*.tar.gz
+            foehn_*.deb

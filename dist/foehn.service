@@ -5,7 +5,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
-ExecStart=/usr/local/bin/foehn --config /etc/foehn/config.toml run
+ExecStart=foehn --config /etc/foehn/config.toml run
 Restart=on-failure
 RestartSec=5
 # Optional, readable by root only: FOEHN_MQTT_PASSWORD=... and FOEHN_API_TOKEN=...

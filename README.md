@@ -31,7 +31,19 @@ Not in 0.1: writing on the old `2.x` firmware (reading works), TLS for MQTT, a w
 
 ## Install
 
-Download the archive for your Pi from the releases page, or build it yourself:
+On Raspberry Pi OS, Debian and Ubuntu, download the package from the releases page:
+
+```sh
+sudo apt install ./foehn_0.1.0-1_arm64.deb    # 64-bit system; armhf for a 32-bit one
+sudoedit /etc/foehn/config.toml               # adjust port and firmware
+sudo systemctl start foehn
+journalctl -u foehn -f
+```
+
+The package enables the service but does not start it, so nothing talks to the heat pump
+before you have looked at the configuration.
+
+Without a package: download the archive for your Pi, or build it yourself:
 
 ```sh
 cargo build --release          # on the Pi itself, takes a while

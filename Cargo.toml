@@ -29,6 +29,28 @@ tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
 http-body-util = "0.1.5"
 tower = { version = "0.5.3", features = ["util"] }
 
+# Debian package for Raspberry Pi OS and friends: `cargo deb`.
+[package.metadata.deb]
+maintainer = "Thorsten Rinne <thorsten@phpmyfaq.de>"
+copyright = "2026 Thorsten Rinne"
+section = "net"
+priority = "optional"
+extended-description = """\
+Foehn talks to the service interface of Stiebel Eltron LWZ / Tecalor THZ heat \
+pumps and offers what it reads as a REST API and over MQTT, including discovery \
+in Home Assistant."""
+# The release binaries are linked statically.
+depends = ""
+assets = [
+    ["target/release/foehn", "usr/bin/", "755"],
+    ["config.example.toml", "etc/foehn/config.toml", "644"],
+    ["README.md", "usr/share/doc/foehn/", "644"],
+]
+conf-files = ["/etc/foehn/config.toml"]
+maintainer-scripts = "dist/"
+# Enabled, but not started: the configuration has to be adjusted first.
+systemd-units = { unit-scripts = "dist/", enable = true, start = false }
+
 [profile.release]
 opt-level = "s"
 lto = true
