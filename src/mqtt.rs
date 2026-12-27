@@ -433,7 +433,7 @@ mod tests {
         assert!(room.topic.starts_with("homeassistant/number/"));
         assert_eq!(room.config["command_topic"], "foehn/p01RoomTempDayHC1/set");
         assert_eq!(room.config["min"], 12.0);
-        assert_eq!(room.config["max"], 32.0);
+        assert_eq!(room.config["max"], 30.0);
         assert_eq!(room.config["step"], 0.1);
 
         let mode = find(&all, "foehn_popmode");

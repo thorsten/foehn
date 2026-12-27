@@ -13,6 +13,24 @@ use crate::frame;
 
 const TABLES: &str = include_str!("../data/thz-registers.json");
 
+/// Hand-maintained additions from the manufacturer's installation manual. They
+/// live in their own file so the FHEM tables can be regenerated at any time.
+const OVERRIDES: &str = include_str!("../data/manual-overrides.json");
+
+#[derive(Debug, Deserialize)]
+struct Limit {
+    min: Option<String>,
+    max: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+struct Overrides {
+    /// Fault codes FHEM does not know. Never replaces a code FHEM has.
+    faultmap: BTreeMap<String, String>,
+    /// Tighter write limits, by register name.
+    limits: BTreeMap<String, Limit>,
+}
+
 /// How a field is stored inside an answer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(rename_all = "lowercase")]
@@ -333,12 +351,25 @@ impl Model {
             add(group, true);
         }
 
+        let overrides: Overrides =
+            serde_json::from_str(OVERRIDES).expect("embedded overrides are valid");
+        let mut maps = tables.maps;
+        for (code, name) in overrides.faultmap {
+            maps.faultmap.entry(code).or_insert(name);
+        }
+        for (name, limit) in overrides.limits {
+            if let Some(register) = registers.get_mut(&name) {
+                register.min = limit.min.or(register.min.take());
+                register.max = limit.max.or(register.max.take());
+            }
+        }
+
         Self {
             firmware,
             source: tables.source,
             registers,
             layouts: tables.layouts,
-            maps: tables.maps,
+            maps,
         }
     }
 
@@ -434,6 +465,38 @@ mod tests {
             Model::new(Firmware::V539Technician)
                 .register("zPumpHC")
                 .is_some()
+        );
+    }
+
+    #[test]
+    fn manual_overrides_add_faults_and_tighten_limits() {
+        let model = Model::new(Firmware::V539);
+        // Added from the manual.
+        assert_eq!(model.maps.faultmap["8"], "F08_HotGasTemperatureTooHigh");
+        assert_eq!(model.maps.faultmap["39"], "F39_FloatSwitchDefrostPan");
+        // FHEM's own names stay.
+        assert_eq!(model.maps.faultmap["3"], "F03_HighPreasureGuardFault");
+
+        let room = model.register("p01RoomTempDayHC1").unwrap();
+        assert_eq!(
+            (room.min.as_deref(), room.max.as_deref()),
+            (Some("12"), Some("30"))
+        );
+        let influence = model.register("p15RoomInfluenceHC1").unwrap();
+        assert_eq!(
+            (influence.min.as_deref(), influence.max.as_deref()),
+            (Some("0"), Some("10"))
+        );
+        let hysteresis = model.register("p32HystDHW").unwrap();
+        assert_eq!(
+            (hysteresis.min.as_deref(), hysteresis.max.as_deref()),
+            (Some("2"), Some("10"))
+        );
+        // Untouched registers keep FHEM's limits.
+        let dhw = model.register("p04DHWsetDayTemp").unwrap();
+        assert_eq!(
+            (dhw.min.as_deref(), dhw.max.as_deref()),
+            (Some("10"), Some("55"))
         );
     }
 
