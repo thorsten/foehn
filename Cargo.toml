@@ -5,10 +5,11 @@ edition = "2024"
 description = "Bridge between Stiebel Eltron LWZ / Tecalor THZ heat pumps and REST, MQTT and Home Assistant"
 license = "GPL-2.0-or-later"
 repository = "https://github.com/thorsten/foehn"
+homepage = "https://thorsten.github.io/foehn/"
 readme = "README.md"
 keywords = ["heat-pump", "stiebel-eltron", "home-assistant", "mqtt", "smart-home"]
 categories = ["command-line-utilities", "hardware-support"]
-exclude = ["/.github", "/docs"]
+exclude = ["/.github", "/docs", "/site"]
 
 [dependencies]
 anyhow = "1.0.105"

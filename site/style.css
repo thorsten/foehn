@@ -1,0 +1,511 @@
+/* Föhn project site. One typeface (Archivo, variable in width and weight), one motif:
+   air that crosses a ridge cold and arrives warm. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("fonts/archivo-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+:root {
+  --sky: #e4eef5;
+  --paper: #f6fafc;
+  --ink: #10263a;
+  --muted: #476074;
+  --ridge: #1b456e;
+  --ridge-far: #a9c4da;
+  --cold: #4f93cc;
+  --warm: #f0a92b;
+  --rule: #c3d5e2;
+  --code-bg: #10263a;
+  --code-ink: #dbe8f2;
+  --code-dim: #8fa9bd;
+
+  --measure: 42rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sky: #0e2133;
+    --paper: #15304a;
+    --ink: #e4eef5;
+    --muted: #a3bace;
+    --ridge: #9dc9ee;
+    --ridge-far: #24476a;
+    --cold: #5fa5df;
+    --warm: #f4b440;
+    --rule: #2a4a68;
+    --code-bg: #091724;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--sky);
+  color: var(--ink);
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-stretch: 100%;
+  font-optical-sizing: auto;
+}
+
+a {
+  color: var(--ridge);
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 0.16em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--warm);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  padding: 0.5rem 0.9rem;
+  background: var(--ink);
+  color: var(--sky);
+  z-index: 10;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* ---------- top bar ---------- */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding: 1.25rem var(--gutter) 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.topbar a {
+  text-decoration: none;
+  padding: 0.25rem 0;
+}
+
+.topbar a:hover {
+  text-decoration: underline;
+}
+
+.topbar .source {
+  margin-left: auto;
+}
+
+/* ---------- hero ---------- */
+
+.hero-text {
+  padding: clamp(2rem, 6vw, 4.5rem) var(--gutter) 0;
+}
+
+.wordmark {
+  margin: 0;
+  font-size: clamp(5rem, 21vw, 15rem);
+  line-height: 0.82;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  /* Pull the F to the optical margin. */
+  margin-left: -0.045em;
+}
+
+.lede {
+  max-width: 34ch;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 0;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.25;
+  font-weight: 500;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+}
+
+.standing {
+  max-width: var(--measure);
+  margin: 1.25rem 0 0;
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.button {
+  display: inline-block;
+  padding: 0.7rem 1.15rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  font-weight: 650;
+  font-stretch: 108%;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.button.primary {
+  background: var(--ink);
+  color: var(--sky);
+}
+
+.button:hover {
+  border-color: var(--warm);
+}
+
+/* The ridge. Air comes in cold from the left, crosses, and arrives warm. */
+
+.ridge {
+  margin: clamp(1rem, 3vw, 2rem) 0 0;
+}
+
+.ridge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ridge .far {
+  fill: var(--ridge-far);
+}
+
+.ridge .near {
+  fill: var(--ridge);
+}
+
+@media (prefers-color-scheme: dark) {
+  .ridge .near {
+    fill: #06121d;
+  }
+}
+
+.ridge .stop-cold {
+  stop-color: var(--cold);
+}
+
+.ridge .stop-warm {
+  stop-color: var(--warm);
+}
+
+.ridge .wind path {
+  fill: none;
+  stroke: url(#wind);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 70 34;
+  animation: blow 9s linear infinite;
+}
+
+.ridge .wind path:nth-child(2) {
+  stroke-dasharray: 114 42;
+  animation-duration: 12s;
+}
+
+.ridge .wind path:nth-child(3) {
+  stroke-dasharray: 48 30;
+  animation-duration: 7.5s;
+}
+
+.ridge .wind path:nth-child(4) {
+  stroke-dasharray: 154 54;
+  animation-duration: 15s;
+}
+
+@keyframes blow {
+  to {
+    /* A multiple of every dash period above, so the loop has no seam. */
+    stroke-dashoffset: -3120;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .ridge .wind path {
+    animation: none;
+  }
+}
+
+.path {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 1rem var(--gutter) 0;
+  list-style: none;
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+.path strong {
+  display: block;
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+
+.path li:nth-child(2) {
+  text-align: center;
+}
+
+.path li:nth-child(3) {
+  text-align: right;
+}
+
+/* ---------- sections ---------- */
+
+main {
+  padding: 0 var(--gutter);
+}
+
+.block {
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 5vw, 4rem);
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+  border-top: 1px solid var(--rule);
+}
+
+.hero + main .block:first-child {
+  border-top: 0;
+}
+
+.block > h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+  line-height: 1.1;
+  font-weight: 750;
+  font-stretch: 116%;
+  letter-spacing: -0.015em;
+}
+
+.body {
+  min-width: 0;
+  max-width: var(--measure);
+}
+
+.body > :first-child {
+  margin-top: 0;
+}
+
+.body > :last-child {
+  margin-bottom: 0;
+}
+
+.body h3 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-stretch: 110%;
+}
+
+.body ul,
+.body ol {
+  padding-left: 1.2rem;
+}
+
+.body li {
+  margin: 0.35rem 0;
+}
+
+.body li::marker {
+  color: var(--cold);
+  font-weight: 700;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+:not(pre) > code {
+  padding: 0.08em 0.3em;
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+pre {
+  margin: 1.1rem 0;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  border-radius: 4px;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  tab-size: 2;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+pre .dim {
+  color: var(--code-dim);
+}
+
+pre .warm {
+  color: var(--warm);
+}
+
+.scroll {
+  overflow-x: auto;
+  margin: 1.1rem 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+th,
+td {
+  padding: 0.55rem 1rem 0.55rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+th {
+  font-weight: 650;
+  color: var(--muted);
+  border-bottom-color: var(--ink);
+}
+
+td:first-child {
+  white-space: nowrap;
+}
+
+td:first-child code {
+  background: none;
+  padding: 0;
+}
+
+.note {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.1rem;
+  border-left: 4px solid var(--warm);
+  background: var(--paper);
+}
+
+.note > :first-child {
+  margin-top: 0;
+}
+
+.note > :last-child {
+  margin-bottom: 0;
+}
+
+/* Status list: what is proven, what is not. The marker carries the state. */
+
+.proof {
+  padding: 0;
+  list-style: none;
+}
+
+.body .proof {
+  padding-left: 0;
+}
+
+.proof li {
+  position: relative;
+  padding-left: 1.6rem;
+}
+
+.proof li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  border: 2px solid var(--cold);
+}
+
+.proof li.done::before {
+  background: var(--cold);
+}
+
+.proof li.open::before {
+  border-color: var(--warm);
+}
+
+/* ---------- footer ---------- */
+
+footer {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding: 2.5rem var(--gutter) 3rem;
+  background: var(--code-bg);
+  color: var(--code-ink);
+  font-size: 0.95rem;
+}
+
+footer p {
+  max-width: var(--measure);
+  margin: 0 0 0.8rem;
+}
+
+footer a {
+  color: inherit;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 52rem) {
+  .block {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .topbar .source {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 34rem) {
+  .path {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+
+  .path li:nth-child(2),
+  .path li:nth-child(3) {
+    text-align: left;
+  }
+
+  td:first-child {
+    white-space: normal;
+  }
+}

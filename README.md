@@ -7,6 +7,8 @@ reads as a **REST API** and over **MQTT**, including automatic discovery in **Ho
 Föhn is a single binary written in Rust, made for a Raspberry Pi. Think of it as the THZ module
 of [FHEM](https://fhem.de) without the rest of FHEM (and without Perl).
 
+Website: <https://thorsten.github.io/foehn/>
+
 *Föhn* is the warm wind that comes down from the Alps. The LWZ moves warm air through the house,
 so the name was hard to resist. The crate and the binary are called `foehn`.
 
