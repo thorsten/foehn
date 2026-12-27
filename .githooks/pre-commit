@@ -1,0 +1,24 @@
+#!/bin/sh
+# Runs the same checks as CI before every commit.
+#
+# The checks run on a copy of what is about to be committed (the index), not on the
+# working tree. That way a file that exists locally but was never added to git fails
+# here and not only in CI.
+#
+# Enable once per clone:  git config core.hooksPath .githooks
+# Skip for one commit:    git commit --no-verify
+set -eu
+
+root=$(git rev-parse --show-toplevel)
+tree=$(mktemp -d "${TMPDIR:-/tmp}/foehn-pre-commit.XXXXXX")
+trap 'rm -rf "$tree"' EXIT INT TERM
+
+git checkout-index --all --prefix="$tree/"
+
+# Shared with nothing else, so the hook never invalidates the normal build cache.
+export CARGO_TARGET_DIR="$root/target/pre-commit"
+
+cd "$tree"
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test

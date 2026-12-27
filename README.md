@@ -187,6 +187,15 @@ To update the register tables after a change in FHEM:
 perl tools/extract_tables.pl /path/to/00_THZ.pm > data/thz-registers.json
 ```
 
+## Development
+
+A pre-commit hook runs the CI checks (`cargo fmt --check`, `cargo clippy`, `cargo test`) on
+exactly what is being committed. Enable it once per clone:
+
+```sh
+git config core.hooksPath .githooks
+```
+
 ## Credits and license
 
 The protocol knowledge and the register tables come from the FHEM module `00_THZ.pm` by immi
