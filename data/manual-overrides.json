@@ -1,0 +1,28 @@
+{
+  "source": "Stiebel Eltron installation manual LWZ 304/404 trend (DM0000031123)",
+  "faultmap": {
+    "8": "F08_HotGasTemperatureTooHigh",
+    "9": "F09_MinSuperheatMonitor",
+    "10": "F10_MaxFlowTemperatureFault",
+    "13": "F13_RefrigerantShortage",
+    "14": "F14_ExpansionValveNotClosing",
+    "16": "F16_NoHeatOutputExpansionValve",
+    "18": "F18_HeatingCircuitPressureSensorFault",
+    "19": "F19_DefrostNotEndingInTime",
+    "25": "F25_CompressorInletTemperatureSensorFault",
+    "27": "F27_EvaporatorOutletTemperatureSensorFault",
+    "38": "F38_CondensatePumpRuntimeExceeded",
+    "39": "F39_FloatSwitchDefrostPan"
+  },
+  "limits": {
+    "p01RoomTempDayHC1": { "max": "30" },
+    "p02RoomTempNightHC1": { "max": "30" },
+    "p03RoomTempStandbyHC1": { "max": "30" },
+    "p01RoomTempDayHC2": { "max": "30" },
+    "p02RoomTempNightHC2": { "max": "30" },
+    "p03RoomTempStandbyHC2": { "max": "30" },
+    "p15RoomInfluenceHC1": { "max": "10" },
+    "p18RoomInfluenceHC2": { "max": "10" },
+    "p32HystDHW": { "min": "2" }
+  }
+}
