@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- Source of site/og-image.png, the preview that social networks and chat apps show
+     for a link to the website. Render it at 1200 x 630 from the repository root:
+
+     chromium --headless --hide-scrollbars --window-size=1200,630 \
+       --screenshot=site/og-image.png tools/og-image.html
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Föhn social preview</title>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("../site/fonts/archivo-var.woff2") format("woff2");
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+    }
+
+    html,
+    body {
+      margin: 0;
+    }
+
+    body {
+      position: relative;
+      width: 1200px;
+      height: 630px;
+      overflow: hidden;
+      background: #e4eef5;
+      color: #10263a;
+      font-family: "Archivo", sans-serif;
+    }
+
+    .text {
+      position: absolute;
+      left: 72px;
+      top: 52px;
+    }
+
+    h1 {
+      margin: 0 0 0 -0.045em;
+      font-size: 150px;
+      line-height: 0.82;
+      font-weight: 800;
+      font-stretch: 125%;
+      letter-spacing: -0.035em;
+    }
+
+    p {
+      width: 760px;
+      margin: 30px 0 0;
+      font-size: 31px;
+      line-height: 1.22;
+      font-weight: 500;
+      font-stretch: 108%;
+      letter-spacing: -0.01em;
+    }
+
+    svg {
+      position: absolute;
+      left: 0;
+      top: 290px;
+      width: 1200px;
+      height: 400px;
+    }
+
+    .wind path {
+      fill: none;
+      stroke: url(#wind);
+      stroke-width: 5;
+      stroke-linecap: round;
+    }
+  </style>
+</head>
+<body>
+  <svg viewBox="0 0 1200 400" aria-hidden="true">
+    <defs>
+      <linearGradient id="wind" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1200" y2="0">
+        <stop stop-color="#4f93cc" offset="0"/>
+        <stop stop-color="#4f93cc" offset="0.4"/>
+        <stop stop-color="#f0a92b" offset="0.58"/>
+        <stop stop-color="#f0a92b" offset="1"/>
+      </linearGradient>
+    </defs>
+    <path fill="#a9c4da" d="M0 400V300l90-28 110-64 70 30 120-88 80 52 130-40 110 66 120 22 130 58 110 16 130 40v36z"/>
+    <path fill="#1b456e" d="M0 400V330l120-30 140-50 120-35 90-50 90-35 80 50 80 25 110 55 130 40 120 30 120 15v55z"/>
+    <g class="wind">
+      <path stroke-dasharray="70 34" d="M-20 225C220 215 400 95 560 95S900 225 1220 245"/>
+      <path stroke-dasharray="114 42" d="M-20 198C220 190 400 70 560 70S900 198 1220 220"/>
+      <path stroke-dasharray="48 30" d="M-20 170C230 164 400 46 560 46S900 170 1220 194"/>
+      <path stroke-dasharray="154 54" d="M-20 140C240 135 400 22 560 22S900 140 1220 166"/>
+    </g>
+  </svg>
+  <div class="text">
+    <h1>Föhn</h1>
+    <p>Stiebel Eltron LWZ and Tecalor THZ heat pumps on REST, MQTT and Home Assistant.</p>
+  </div>
+</body>
+</html>
