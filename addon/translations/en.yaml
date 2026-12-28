@@ -9,7 +9,7 @@ configuration:
       built-in simulator. Wins over the serial port.
   firmware:
     name: Firmware
-    description: Register table to use, the same values as the FHEM attribute "firmware". FHEM uses 4.39 when it is not set.
+    description: Register table to use, the same values as the FHEM attribute "firmware". FHEM uses 4.39 when it is not set. 5.09 is not in FHEM, it is for devices that report software version 5.09.
   read_only:
     name: Read only
     description: Nothing is ever written to the heat pump. Turn it off to get controls for the parameters; this needs an API token.

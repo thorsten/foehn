@@ -13,16 +13,19 @@ Website: <https://thorsten.github.io/foehn/>
 *Föhn* is the warm wind that comes down from the Alps. The LWZ moves warm air through the house,
 so the name was hard to resist. The crate and the binary are called `foehn`.
 
-> **Status: 0.3, not yet tested on a real heat pump.** Protocol and register tables are ported
-> from the FHEM module and tested against a simulator and the sample telegrams quoted in FHEM.
-> Start read-only (the default) and compare the values with your display before you trust them.
+> **Status: 0.3, reading works on one real heat pump** (an LWZ 304 trend with firmware 5.09).
+> Writing has not been tried on real hardware, and other models and firmware versions are
+> untested. Protocol and register tables are ported from the FHEM module and tested against a
+> simulator and the sample telegrams quoted in FHEM. Start read-only (the default) and compare
+> the values with your display before you trust them.
 
 ## What it does
 
 - Reads the registers of the heat pump on a schedule: temperatures, pumps, fans, energy counters,
   operating hours, fault list, all parameters, weekly programs.
 - Register tables for the same firmware families as FHEM: `2.06`, `2.14`, `2.14j`, `4.39`,
-  `5.39` and the two `technician` variants.
+  `5.39` and the two `technician` variants. In addition `5.09`: the `5.39` table, corrected where
+  a real LWZ 304 trend with firmware 5.09 differs (the switch states in `sControl`).
 - REST API to read values and write parameters.
 - MQTT with Home Assistant discovery: sensors, binary sensors, and `number` / `select` / `text`
   entities for writable parameters, plus a `climate` and a `water_heater` entity.
@@ -37,7 +40,7 @@ Not in 0.3: writing on the old `2.x` firmware (reading works), TLS for MQTT, a w
 On Raspberry Pi OS, Debian and Ubuntu, download the package from the releases page:
 
 ```sh
-sudo apt install ./foehn_0.3.2-1_arm64.deb    # 64-bit system; armhf for a 32-bit one
+sudo apt install ./foehn_0.3.3-1_arm64.deb    # 64-bit system; armhf for a 32-bit one
 sudoedit /etc/foehn/config.toml               # adjust port and firmware
 sudo systemctl start foehn
 journalctl -u foehn -f
@@ -191,7 +194,7 @@ With `discovery = true` the heat pump then shows up as one device with all its e
 weekly programs and values of unknown meaning are announced disabled; enable what you need.
 With `read_only = true` parameters appear as sensors instead of controls.
 
-On firmware `4.39` and `5.39` two entities combine several values into one card:
+On firmware `4.39`, `5.09` and `5.39` two entities combine several values into one card:
 
 - **Heating** (`climate`): inside temperature, the day setpoint of heating circuit 1
   (`p01RoomTempDayHC1`) and the operating mode. `off` is `standby`, `auto` is `automatic`,

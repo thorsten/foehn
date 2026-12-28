@@ -24,5 +24,34 @@
     "p15RoomInfluenceHC1": { "max": "10" },
     "p18RoomInfluenceHC2": { "max": "10" },
     "p32HystDHW": { "min": "2" }
+  },
+  "layouts": {
+    "5.09": {
+      "F2ctrl": [
+        { "name": "heatRequest", "pos": 4, "len": 2, "kind": "hex", "div": 1 },
+        { "name": "heatRequest2", "pos": 6, "len": 2, "kind": "hex", "div": 1 },
+        { "name": "hcStage", "pos": 8, "len": 2, "kind": "hex", "div": 1 },
+        { "name": "dhwStage", "pos": 10, "len": 2, "kind": "hex", "div": 1 },
+        { "name": "heatStageControlModul", "pos": 12, "len": 2, "kind": "hex", "div": 1 },
+        { "name": "compBlockTime", "pos": 14, "len": 4, "kind": "hex2int", "div": 1 },
+        { "name": "pasteurisationMode", "pos": 18, "len": 2, "kind": "hex", "div": 1 },
+        { "name": "defrostEvaporator", "pos": 20, "len": 2, "kind": "raw", "div": 1 },
+        { "name": "dhwPump", "pos": 22, "len": 1, "kind": "bit0", "div": 1 },
+        { "name": "heatingCircuitPump", "pos": 22, "len": 1, "kind": "bit1", "div": 1 },
+        { "name": "solarPump", "pos": 22, "len": 1, "kind": "bit3", "div": 1 },
+        { "name": "mixerOpen", "pos": 23, "len": 1, "kind": "bit0", "div": 1 },
+        { "name": "mixerClosed", "pos": 23, "len": 1, "kind": "bit1", "div": 1 },
+        { "name": "heatPipeValve", "pos": 23, "len": 1, "kind": "bit2", "div": 1 },
+        { "name": "diverterValve", "pos": 23, "len": 1, "kind": "bit3", "div": 1 },
+        { "name": "boosterStage3", "pos": 24, "len": 1, "kind": "bit0", "div": 1 },
+        { "name": "boosterStage2", "pos": 24, "len": 1, "kind": "bit1", "div": 1 },
+        { "name": "boosterStage1", "pos": 24, "len": 1, "kind": "bit2", "div": 1 },
+        { "name": "compressor", "pos": 25, "len": 1, "kind": "bit3", "div": 1 },
+        { "name": "sensorBits1", "pos": 26, "len": 2, "kind": "raw", "div": 1 },
+        { "name": "sensorBits2", "pos": 28, "len": 2, "kind": "raw", "div": 1 },
+        { "name": "boostBlockTimeAfterPumpStart", "pos": 30, "len": 4, "kind": "hex2int", "div": 1 },
+        { "name": "boostBlockTimeAfterHD", "pos": 34, "len": 4, "kind": "hex2int", "div": 1 }
+      ]
+    }
   }
 }

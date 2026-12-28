@@ -9,7 +9,7 @@ configuration:
       "sim://" für den eingebauten Simulator. Hat Vorrang vor der seriellen Schnittstelle.
   firmware:
     name: Firmware
-    description: Registertabelle, dieselben Werte wie das FHEM-Attribut "firmware". Ohne Attribut nimmt FHEM 4.39.
+    description: Registertabelle, dieselben Werte wie das FHEM-Attribut "firmware". Ohne Attribut nimmt FHEM 4.39. 5.09 gibt es in FHEM nicht, es ist für Geräte mit Softwarestand 5.09.
   read_only:
     name: Nur lesen
     description: Es wird nie etwas in die Wärmepumpe geschrieben. Ausschalten, um Parameter einstellen zu können; dafür ist ein API-Token nötig.

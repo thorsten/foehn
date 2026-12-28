@@ -35,11 +35,11 @@
       <p class="lede">Your Stiebel Eltron LWZ or Tecalor THZ heat pump, on REST, MQTT and Home Assistant.</p>
       <p class="standing">
         A single binary for the Raspberry Pi, or an app for Home Assistant. Version 0.3
-        is tested against a simulator and not yet on a real heat pump, so it only reads
+        reads from one real heat pump so far and has never written to one, so it only reads
         until you allow more.
       </p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/thorsten/foehn/releases">Download 0.3.2</a>
+        <a class="button primary" href="https://github.com/thorsten/foehn/releases">Download 0.3.3</a>
         <a class="button" href="#try">Try it without a heat pump</a>
       </div>
     </div>
@@ -88,7 +88,9 @@
             list, all parameters and the weekly programs.</li>
           <li>Knows the same firmware families as FHEM: <code>2.06</code>, <code>2.14</code>,
             <code>2.14j</code>, <code>4.39</code>, <code>5.39</code> and the two
-            <code>technician</code> variants.</li>
+            <code>technician</code> variants. In addition <code>5.09</code>: the
+            <code>5.39</code> table, corrected where a real device with that firmware
+            differs.</li>
           <li>Offers a REST API to read values and write parameters.</li>
           <li>Publishes over MQTT and announces itself to Home Assistant: sensors, binary
             sensors, controls for writable parameters, and a <code>climate</code> and a
@@ -141,7 +143,7 @@ curl http://localhost:8580/api/v1/readings/sGlobal.outsideTemp</code></pre>
           <a href="https://github.com/thorsten/foehn/releases">releases page</a>:
         </p>
 <pre><code><span class="dim"># 64-bit system; take the armhf package for a 32-bit one</span>
-sudo apt install ./foehn_0.3.2-1_arm64.deb
+sudo apt install ./foehn_0.3.3-1_arm64.deb
 sudoedit /etc/foehn/config.toml    <span class="dim"># adjust port and firmware</span>
 sudo systemctl start foehn
 journalctl -u foehn -f</code></pre>
@@ -332,7 +334,7 @@ curl -X PUT -H 'Content-Type: application/json' -d '{"value": 21.5}' \
       <h2>Where the project stands</h2>
       <div class="body">
         <p>
-          Föhn is young. Version 0.3.2 came out in December 2026 (see the
+          Föhn is young. Version 0.3.3 came out in December 2026 (see the
           <a href="changelog.html">changelog</a>), and this is what has been proven so far
           and what has not:
         </p>
@@ -340,9 +342,12 @@ curl -X PUT -H 'Content-Type: application/json' -d '{"value": 21.5}' \
           <li class="done">The wire protocol and the register tables of every firmware,
             checked against the sample telegrams quoted in the FHEM source.</li>
           <li class="done">Polling, reconnecting, the REST API, MQTT and Home Assistant
-            discovery, checked against the simulator by 44 automated tests.</li>
-          <li class="open">A real heat pump. Nobody has run Föhn on one yet. Timing is the
-            most likely place for surprises; the timeouts are adjustable.</li>
+            discovery, checked against the simulator by 46 automated tests.</li>
+          <li class="done">Reading on a real heat pump: an LWZ 304 trend with firmware
+            5.09, connected by USB to a Raspberry Pi 3 and shown in Home Assistant.</li>
+          <li class="open">Other models and firmware versions. On the one device tried, the
+            switch states in <code>sControl</code> were laid out differently than FHEM's
+            table says, so expect such differences elsewhere too.</li>
           <li class="open">Writing on real hardware, and writing on firmware <code>2.x</code>
             at all.</li>
         </ul>

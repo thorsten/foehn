@@ -25,6 +25,18 @@
       <a href="https://github.com/thorsten/foehn/releases">releases page</a>.
     </p>
 
+    <h2 id="v0.3.3">0.3.3 <time datetime="2026-12-28">28 December 2026</time></h2>
+    <ul>
+      <li>New firmware choice <code>5.09</code>: the registers of <code>5.39</code>, with
+        the switch states in <code>sControl</code> read the way a real LWZ 304 trend with
+        firmware 5.09 sends them. With <code>5.39</code> that device showed a booster stage
+        as on and the running compressor as off. <code>sGlobal</code> was right all
+        along.</li>
+      <li><code>sControl</code> gains the field <code>boosterStage3</code> on
+        <code>5.09</code>.</li>
+      <li>First run on a real heat pump, read-only.</li>
+    </ul>
+
     <h2 id="v0.3.2">0.3.2 <time datetime="2026-12-28">28 December 2026</time></h2>
     <ul>
       <li>Fixed: with a retained <code>homeassistant/status</code> on the broker, Föhn

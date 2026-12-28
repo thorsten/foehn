@@ -29,6 +29,9 @@ struct Overrides {
     faultmap: BTreeMap<String, String>,
     /// Tighter write limits, by register name.
     limits: BTreeMap<String, Limit>,
+    /// Layouts that replace FHEM's for one firmware: firmware -> layout name -> fields.
+    #[serde(default)]
+    layouts: BTreeMap<String, BTreeMap<String, Vec<Field>>>,
 }
 
 /// How a field is stored inside an answer.
@@ -142,6 +145,9 @@ pub enum Firmware {
     V439,
     #[serde(rename = "4.39technician")]
     V439Technician,
+    /// The 5.39 registers with the layouts observed on a real 5.09 device.
+    #[serde(rename = "5.09")]
+    V509,
     #[serde(rename = "5.39")]
     V539,
     #[serde(rename = "5.39technician")]
@@ -149,12 +155,13 @@ pub enum Firmware {
 }
 
 impl Firmware {
-    pub const ALL: [Firmware; 7] = [
+    pub const ALL: [Firmware; 8] = [
         Self::V206,
         Self::V214,
         Self::V214j,
         Self::V439,
         Self::V439Technician,
+        Self::V509,
         Self::V539,
         Self::V539Technician,
     ];
@@ -166,6 +173,7 @@ impl Firmware {
             Self::V214j => "2.14j",
             Self::V439 => "4.39",
             Self::V439Technician => "4.39technician",
+            Self::V509 => "5.09",
             Self::V539 => "5.39",
             Self::V539Technician => "5.39technician",
         }
@@ -190,7 +198,7 @@ impl Firmware {
                 &["getsonly439"],
                 &["sets439539common", "sets439only", "setsX39technician"],
             ),
-            Self::V539 => (&["getsonly539"], &["sets439539common", "sets539only"]),
+            Self::V509 | Self::V539 => (&["getsonly539"], &["sets439539common", "sets539only"]),
             Self::V539Technician => (
                 &["getsonly539"],
                 &["sets439539common", "sets539only", "setsX39technician"],
@@ -364,11 +372,18 @@ impl Model {
             }
         }
 
+        let mut layouts = tables.layouts;
+        if let Some(replacements) = overrides.layouts.get(firmware.as_str()) {
+            for (name, fields) in replacements {
+                layouts.insert(name.clone(), fields.clone());
+            }
+        }
+
         Self {
             firmware,
             source: tables.source,
             registers,
-            layouts: tables.layouts,
+            layouts,
             maps,
         }
     }
@@ -497,6 +512,71 @@ mod tests {
         assert_eq!(
             (dhw.min.as_deref(), dhw.max.as_deref()),
             (Some("10"), Some("55"))
+        );
+    }
+
+    #[test]
+    fn firmware_509_reads_the_switch_states_of_scontrol_like_sglobal() {
+        // Both answers were read from an LWZ 304 trend with firmware 5.09 within a
+        // second, compressor and heating circuit pump running, no booster stage.
+        let global = frame::parse_hex(
+            "67FBFDA80060013400FC026201BFFDA8FDA8001E0126600811019A019A0258001A002A0012\
+             00650000000001A8053F45C67B333FF8C49C05BC00AF0121000000F90136004F003B012600\
+             0000000FFF",
+        )
+        .unwrap();
+        let control = frame::parse_hex("E9F20202020002042100606008000100000000").unwrap();
+        let read =
+            |firmware, name: &str, message: &[u8]| -> BTreeMap<String, crate::codec::Value> {
+                let model = Model::new(firmware);
+                let register = model.register(name).unwrap();
+                crate::codec::parse(&model, register, message)
+                    .into_iter()
+                    .collect()
+            };
+        let on = crate::codec::Value::Bool(true);
+        let off = crate::codec::Value::Bool(false);
+
+        let global = read(Firmware::V509, "sGlobal", &global);
+        let fixed = read(Firmware::V509, "sControl", &control);
+        for field in [
+            "compressor",
+            "heatingCircuitPump",
+            "dhwPump",
+            "solarPump",
+            "boosterStage1",
+            "boosterStage2",
+            "boosterStage3",
+            "mixerOpen",
+            "mixerClosed",
+            "heatPipeValve",
+            "diverterValve",
+        ] {
+            assert_eq!(fixed[field], global[field], "{field}");
+        }
+        assert_eq!(fixed["compressor"], on);
+        assert_eq!(fixed["heatingCircuitPump"], on);
+        assert_eq!(fixed["boosterStage1"], off);
+        // The values in front of the switch states are untouched.
+        assert_eq!(fixed["heatRequest"], crate::codec::Value::Number(2.0));
+        assert_eq!(fixed["hcStage"], crate::codec::Value::Number(2.0));
+
+        // FHEM's layout, still used for 5.39, reads the same bytes differently.
+        let fhem = read(Firmware::V539, "sControl", &control);
+        assert_eq!(fhem["compressor"], off);
+        assert_eq!(fhem["boosterStage1"], on);
+    }
+
+    #[test]
+    fn firmware_509_has_the_registers_of_539() {
+        let names =
+            |firmware| -> Vec<String> { Model::new(firmware).registers.keys().cloned().collect() };
+        assert_eq!(names(Firmware::V509), names(Firmware::V539));
+        assert!(
+            Model::new(Firmware::V509)
+                .register("p01RoomTempDayHC1")
+                .unwrap()
+                .writable
         );
     }
 

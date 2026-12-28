@@ -3,8 +3,9 @@
 Föhn talks to the service interface of a Stiebel Eltron LWZ / Tecalor THZ heat pump and
 publishes what it reads over MQTT. Home Assistant picks the values up on its own.
 
-> Föhn 0.3 is not yet tested on a real heat pump. It only reads until you allow more.
-> Compare a few values with the display before you trust them.
+> Föhn 0.3 reads from one real heat pump so far (an LWZ 304 trend with firmware 5.09, as a
+> system service on a Raspberry Pi). Writing is not yet tried on real hardware. It only reads
+> until you allow more. Compare a few values with the display before you trust them.
 
 ## Before you start
 
@@ -23,7 +24,8 @@ Two options have to be set, the rest has sensible defaults:
   `/dev/serial/by-id/` when there is one: it stays the same when you plug in other USB
   devices, `/dev/ttyUSB0` may not.
 - **Firmware**: the register table to use, the same values as the FHEM attribute `firmware`.
-  FHEM uses `4.39` when the attribute is not set.
+  FHEM uses `4.39` when the attribute is not set. `5.09` is not in FHEM: choose it when the
+  heat pump itself reports software version 5.09.
 
 Then start the app and look at its log. After a few seconds the heat pump appears under
 *Settings → Devices & services → MQTT*.

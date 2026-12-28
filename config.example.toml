@@ -8,7 +8,8 @@ port = "/dev/ttyUSB0"
 baud = 115200
 
 # Register table to use, same values as the FHEM attribute "firmware":
-# 2.06, 2.14, 2.14j, 4.39, 4.39technician, 5.39, 5.39technician
+# 2.06, 2.14, 2.14j, 4.39, 4.39technician, 5.39, 5.39technician.
+# 5.09 is not in FHEM: the 5.39 table, corrected where a real 5.09 device differs.
 firmware = "5.39"
 
 # true: nothing is ever written to the heat pump.
