@@ -37,7 +37,7 @@ Not in 0.3: writing on the old `2.x` firmware (reading works), TLS for MQTT, a w
 On Raspberry Pi OS, Debian and Ubuntu, download the package from the releases page:
 
 ```sh
-sudo apt install ./foehn_0.3.0-1_arm64.deb    # 64-bit system; armhf for a 32-bit one
+sudo apt install ./foehn_0.3.1-1_arm64.deb    # 64-bit system; armhf for a 32-bit one
 sudoedit /etc/foehn/config.toml               # adjust port and firmware
 sudo systemctl start foehn
 journalctl -u foehn -f

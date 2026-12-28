@@ -648,6 +648,73 @@ mod tests {
         assert_eq!(config["mode_command_topic"], "foehn/pOpMode/set");
     }
 
+    /// Renders a template of an entity the way Home Assistant does, with `value` set.
+    fn render(entity: &Entity, template: &str, value: &str) -> String {
+        let source = entity.config[template]
+            .as_str()
+            .unwrap_or_else(|| panic!("no {template}"));
+        let mut jinja = minijinja::Environment::new();
+        // Python methods such as `dict.get`, which Home Assistant's Jinja has.
+        jinja.set_unknown_method_callback(minijinja_contrib::pycompat::unknown_method_callback);
+        jinja
+            .render_str(source, minijinja::context! { value })
+            .unwrap_or_else(|e| panic!("{template} with {value}: {e:#}"))
+    }
+
+    #[test]
+    fn climate_templates_translate_the_operating_mode() {
+        let model = Model::new(Firmware::V539);
+        let all = entities(&model, &MqttConfig::default(), false);
+        let climate = find(&all, "foehn_climate_hc1");
+
+        for (op_mode, hvac, preset) in [
+            ("standby", "off", "none"),
+            ("automatic", "auto", "none"),
+            ("DAYmode", "heat", "DAYmode"),
+            ("setback", "heat", "setback"),
+            ("DHWmode", "heat", "DHWmode"),
+            ("manual", "heat", "manual"),
+            ("emergency", "heat", "emergency"),
+        ] {
+            assert_eq!(render(climate, "mode_state_template", op_mode), hvac);
+            assert_eq!(
+                render(climate, "preset_mode_value_template", op_mode),
+                preset
+            );
+        }
+        for (hvac, op_mode) in [
+            ("off", "standby"),
+            ("auto", "automatic"),
+            ("heat", "DAYmode"),
+        ] {
+            assert_eq!(render(climate, "mode_command_template", hvac), op_mode);
+        }
+        for (preset, op_mode) in [("none", "automatic"), ("setback", "setback")] {
+            assert_eq!(
+                render(climate, "preset_mode_command_template", preset),
+                op_mode
+            );
+        }
+        assert_eq!(render(climate, "action_template", "ON"), "heating");
+        assert_eq!(render(climate, "action_template", "OFF"), "idle");
+    }
+
+    #[test]
+    fn water_heater_templates_translate_the_operating_mode() {
+        let model = Model::new(Firmware::V539);
+        let all = entities(&model, &MqttConfig::default(), false);
+        let dhw = find(&all, "foehn_water_heater");
+
+        assert_eq!(render(dhw, "mode_state_template", "standby"), "off");
+        assert_eq!(render(dhw, "mode_state_template", "automatic"), "heat_pump");
+        assert_eq!(render(dhw, "mode_state_template", "DHWmode"), "heat_pump");
+        assert_eq!(render(dhw, "mode_command_template", "off"), "standby");
+        assert_eq!(
+            render(dhw, "mode_command_template", "heat_pump"),
+            "automatic"
+        );
+    }
+
     #[test]
     fn climate_and_water_heater_depend_on_all_their_registers() {
         let model = Model::new(Firmware::V539);

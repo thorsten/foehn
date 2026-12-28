@@ -38,7 +38,7 @@
         until you allow more.
       </p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/thorsten/foehn/releases">Download 0.3.0</a>
+        <a class="button primary" href="https://github.com/thorsten/foehn/releases">Download 0.3.1</a>
         <a class="button" href="#try">Try it without a heat pump</a>
       </div>
     </div>
@@ -140,7 +140,7 @@ curl http://localhost:8580/api/v1/readings/sGlobal.outsideTemp</code></pre>
           <a href="https://github.com/thorsten/foehn/releases">releases page</a>:
         </p>
 <pre><code><span class="dim"># 64-bit system; take the armhf package for a 32-bit one</span>
-sudo apt install ./foehn_0.3.0-1_arm64.deb
+sudo apt install ./foehn_0.3.1-1_arm64.deb
 sudoedit /etc/foehn/config.toml    <span class="dim"># adjust port and firmware</span>
 sudo systemctl start foehn
 journalctl -u foehn -f</code></pre>
@@ -331,14 +331,14 @@ curl -X PUT -H 'Content-Type: application/json' -d '{"value": 21.5}' \
       <h2>Where the project stands</h2>
       <div class="body">
         <p>
-          Föhn is young. Version 0.3.0 came out in December 2026, and this is what has been
+          Föhn is young. Version 0.3.1 came out in December 2026, and this is what has been
           proven so far and what has not:
         </p>
         <ul class="proof">
           <li class="done">The wire protocol and the register tables of every firmware,
             checked against the sample telegrams quoted in the FHEM source.</li>
           <li class="done">Polling, reconnecting, the REST API, MQTT and Home Assistant
-            discovery, checked against the simulator by 41 automated tests.</li>
+            discovery, checked against the simulator by 43 automated tests.</li>
           <li class="open">A real heat pump. Nobody has run Föhn on one yet. Timing is the
             most likely place for surprises; the timeouts are adjustable.</li>
           <li class="open">Writing on real hardware, and writing on firmware <code>2.x</code>
