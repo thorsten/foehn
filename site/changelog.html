@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Changelog | Föhn</title>
+  <meta name="description" content="What changed in each version of Föhn, the daemon for Stiebel Eltron LWZ and Tecalor THZ heat pumps.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <nav class="topbar" aria-label="Site">
+    <a href="./">Back to Föhn</a>
+    <a class="source" href="https://github.com/thorsten/foehn">Source on GitHub</a>
+  </nav>
+
+  <main id="content" class="page">
+    <h1>Changelog</h1>
+
+    <p>
+      What changed in each version. The downloads are on the
+      <a href="https://github.com/thorsten/foehn/releases">releases page</a>.
+    </p>
+
+    <h2 id="v0.3.1">0.3.1 <time datetime="2026-12-28">28 December 2026</time></h2>
+    <ul>
+      <li>No change in behaviour. The templates of the <code>climate</code> and
+        <code>water_heater</code> entities are now rendered by automated tests, for every
+        operating mode and in both directions.</li>
+    </ul>
+
+    <h2 id="v0.3.0">0.3.0 <time datetime="2026-12-28">28 December 2026</time></h2>
+    <ul>
+      <li>Home Assistant gets a <code>climate</code> entity for heating circuit 1: inside
+        temperature, the day setpoint and the operating mode, on firmware <code>4.39</code>
+        and <code>5.39</code>.</li>
+      <li>Home Assistant gets a <code>water_heater</code> entity: tank temperature and the
+        day setpoint. Switching it to <code>off</code> puts the whole heat pump into
+        <code>standby</code>, and that stops the heating as well.</li>
+      <li>An entity that combines several registers is withdrawn when the heat pump lacks
+        one of them.</li>
+    </ul>
+
+    <h2 id="v0.2.0">0.2.0 <time datetime="2026-12-28">28 December 2026</time></h2>
+    <ul>
+      <li>Föhn runs as a Home Assistant app. The repository is also an app repository, and
+        the app asks Home Assistant for the MQTT broker.</li>
+      <li>Fault codes from the installation manual are named in the fault list.</li>
+      <li>Tighter limits from the installation manual for writable parameters.</li>
+    </ul>
+
+    <h2 id="v0.1.0">0.1.0 <time datetime="2026-12-27">27 December 2026</time></h2>
+    <ul>
+      <li>First release: reads the registers of the heat pump on a schedule, for firmware
+        <code>2.06</code>, <code>2.14</code>, <code>2.14j</code>, <code>4.39</code> and
+        <code>5.39</code>.</li>
+      <li>REST API to read values and write parameters.</li>
+      <li>MQTT with Home Assistant discovery.</li>
+      <li>Serial port or TCP (ser2net), and a built-in simulator.</li>
+      <li>Static binaries and Debian packages for the Raspberry Pi.</li>
+    </ul>
+
+  </main>
+
+  <footer>
+    <p>
+      © 2026 Thorsten Rinne.
+      <a href="imprint.html">Imprint</a> and <a href="privacy.html">privacy</a>.
+    </p>
+  </footer>
+</body>
+</html>

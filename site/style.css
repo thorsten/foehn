@@ -533,6 +533,14 @@ footer a {
   font-stretch: 110%;
 }
 
+.page h2 time {
+  margin-left: 0.5em;
+  font-size: 0.9rem;
+  font-weight: 400;
+  font-stretch: 100%;
+  opacity: 0.7;
+}
+
 .page address {
   font-style: normal;
 }
