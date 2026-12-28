@@ -509,3 +509,30 @@ footer a {
     white-space: normal;
   }
 }
+
+/* ---------- imprint and privacy ---------- */
+
+.page {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  padding-top: clamp(2rem, 6vw, 4rem);
+}
+
+.page h1 {
+  margin: 0 0 2rem;
+  font-size: clamp(2.5rem, 7vw, 4rem);
+  line-height: 1;
+  font-weight: 800;
+  font-stretch: 125%;
+  letter-spacing: -0.03em;
+}
+
+.page h2 {
+  margin: 2.25rem 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-stretch: 110%;
+}
+
+.page address {
+  font-style: normal;
+}
