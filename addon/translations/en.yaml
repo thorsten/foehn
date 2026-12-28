@@ -20,7 +20,7 @@ configuration:
       "Authorization: Bearer <token>". Required when "Read only" is off.
   mqtt_host:
     name: MQTT broker
-    description: Leave empty to use the broker of Home Assistant (the Mosquitto add-on).
+    description: Leave empty to use the broker of Home Assistant (the Mosquitto app).
   mqtt_port:
     name: MQTT port
     description: Only with a broker of your own. 1883 when empty.

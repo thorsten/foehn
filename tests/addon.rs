@@ -1,4 +1,4 @@
-//! The Home Assistant add-on: its start script has to turn the add-on options into a
+//! The Home Assistant app: its start script has to turn the app options into a
 //! configuration Föhn accepts, and its metadata has to match the crate.
 
 use std::path::{Path, PathBuf};
@@ -23,7 +23,7 @@ fn jq_missing() -> bool {
     !found
 }
 
-/// Runs `run.sh list` with the given options, the way the add-on starts Föhn.
+/// Runs `run.sh list` with the given options, the way the app starts Föhn.
 /// Returns what the script did and the configuration file it wrote.
 fn start(test: &str, options: Value) -> (Output, String) {
     start_with(test, options, None)

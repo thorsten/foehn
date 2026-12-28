@@ -10,7 +10,7 @@ publishes what it reads over MQTT. Home Assistant picks the values up on its own
 
 1. Connect the service interface of the heat pump to the machine Home Assistant runs on,
    with a USB cable or a USB serial adapter.
-2. Install the **Mosquitto broker** add-on and set up the **MQTT** integration. Föhn asks
+2. Install the **Mosquitto broker** app and set up the **MQTT** integration. Föhn asks
    Home Assistant for the broker and its password; there is nothing to configure.
 3. Only one program can use the serial port. If FHEM reads the heat pump today, stop it or
    delete its THZ device first.
@@ -25,7 +25,7 @@ Two options have to be set, the rest has sensible defaults:
 - **Firmware**: the register table to use, the same values as the FHEM attribute `firmware`.
   FHEM uses `4.39` when the attribute is not set.
 
-Then start the add-on and look at its log. After a few seconds the heat pump appears under
+Then start the app and look at its log. After a few seconds the heat pump appears under
 *Settings → Devices & services → MQTT*.
 
 Weekly programs and values of unknown meaning are announced disabled; enable what you need.
@@ -33,7 +33,7 @@ Weekly programs and values of unknown meaning are announced disabled; enable wha
 ### Writing
 
 With **Read only** on, parameters appear as sensors. Turn it off to get controls for them.
-Writing also opens the REST API for writing, so the add-on then asks for an **API token**.
+Writing also opens the REST API for writing, so the app then asks for an **API token**.
 
 ### Other options
 
@@ -49,7 +49,7 @@ Writing also opens the REST API for writing, so the add-on then asks for an **AP
 | Intervals per register       | Overrides for single registers: `name: sGlobal`, `seconds: 30`.     |
 | Log level                    | `trace` logs every telegram.                                        |
 
-Try the add-on without a heat pump: set **Other port** to `sim://`.
+Try the app without a heat pump: set **Other port** to `sim://`.
 
 ## REST API
 
@@ -66,7 +66,7 @@ There is no TLS; keep it inside your own network. All requests are described on
 ## When something does not work
 
 - *no serial port* in the log: choose the adapter under **Serial port**.
-- *no MQTT broker found*: install the Mosquitto broker add-on, or set **MQTT broker**.
+- *no MQTT broker found*: install the Mosquitto broker app, or set **MQTT broker**.
 - Timeouts: raise **Timeout**, and check that nothing else uses the port.
 - Wrong or missing values: most likely the wrong firmware.
 

@@ -108,7 +108,7 @@ am wahrscheinlichsten hier.
 - `/metrics` für Prometheus, Server-Sent Events für Live-Werte
 - TLS für MQTT
 - Parameter-Backup (wie `zBackupParameters` in FHEM)
-- Docker-Image (das Home-Assistant-Add-on gibt es seit 0.2 in `addon/`)
+- Docker-Image (die Home-Assistant-App gibt es seit 0.2 in `addon/`)
 - Eigene Registertabellen per Konfigurationsdatei, für Firmwarestände, die FHEM nicht kennt
 
 ## Offene Fragen

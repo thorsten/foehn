@@ -1,4 +1,4 @@
-# Home Assistant add-on. The version has to match a release of Föhn:
+# Home Assistant app. The version has to match a release of Föhn:
 # the image is built from the binary of that release (see Dockerfile).
 name: Föhn
 version: "0.2.0"
@@ -11,7 +11,7 @@ arch:
 init: false
 # Serial ports of the host, including USB adapters.
 uart: true
-# Uses the broker of the Mosquitto add-on when there is one.
+# Uses the broker of the Mosquitto app when there is one.
 services:
   - mqtt:want
 ports:

@@ -20,7 +20,7 @@ configuration:
       "Authorization: Bearer <token>". Pflicht, wenn "Nur lesen" aus ist.
   mqtt_host:
     name: MQTT-Broker
-    description: Leer lassen, um den Broker von Home Assistant (das Mosquitto-Add-on) zu verwenden.
+    description: Leer lassen, um den Broker von Home Assistant (die Mosquitto-App) zu verwenden.
   mqtt_port:
     name: MQTT-Port
     description: Nur bei eigenem Broker. Leer bedeutet 1883.

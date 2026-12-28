@@ -1,5 +1,5 @@
 #!/bin/sh
-# Start script of the Home Assistant add-on: turns the add-on options into a
+# Start script of the Home Assistant app: turns the app options into a
 # configuration file for Föhn and starts it. Arguments are passed on to foehn.
 set -eu
 
@@ -7,7 +7,7 @@ options=${FOEHN_ADDON_OPTIONS:-/data/options.json}
 config=${FOEHN_ADDON_CONFIG:-/tmp/foehn.toml}
 
 log() {
-    echo "foehn add-on: $*" >&2
+    echo "foehn app: $*" >&2
 }
 
 # Value of an option, empty when it is not set.
@@ -50,7 +50,7 @@ if [ -z "$mqtt_host" ] && [ -n "${SUPERVISOR_TOKEN:-}" ]; then
     fi
 fi
 if [ -z "$mqtt_host" ]; then
-    log "no MQTT broker found, MQTT stays off: install the Mosquitto add-on or set 'mqtt_host'"
+    log "no MQTT broker found, MQTT stays off: install the Mosquitto app or set 'mqtt_host'"
 fi
 
 jq -r \
