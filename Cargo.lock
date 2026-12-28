@@ -258,10 +258,11 @@ dependencies = [
 
 [[package]]
 name = "foehn"
-version = "0.3.1"
+version = "0.3.2"
 dependencies = [
  "anyhow",
  "axum",
+ "bytes",
  "clap",
  "http-body-util",
  "minijinja",

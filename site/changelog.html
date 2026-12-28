@@ -25,6 +25,13 @@
       <a href="https://github.com/thorsten/foehn/releases">releases page</a>.
     </p>
 
+    <h2 id="v0.3.2">0.3.2 <time datetime="2026-12-28">28 December 2026</time></h2>
+    <ul>
+      <li>Fixed: with a retained <code>homeassistant/status</code> on the broker, Föhn
+        announced all entities to Home Assistant again and again, without pause. It now
+        subscribes once per connection and ignores the retained message.</li>
+    </ul>
+
     <h2 id="v0.3.1">0.3.1 <time datetime="2026-12-28">28 December 2026</time></h2>
     <ul>
       <li>No change in behaviour. The templates of the <code>climate</code> and

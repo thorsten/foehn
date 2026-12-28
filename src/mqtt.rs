@@ -373,17 +373,21 @@ impl Context {
             .await;
     }
 
-    /// Everything a freshly connected broker (or a restarted Home Assistant) needs.
-    async fn announce(&self) {
-        let base = &self.config.base_topic;
+    /// Once per connection. Subscribing again makes the broker send its retained
+    /// messages again, so this must not happen in `announce`.
+    async fn subscribe(&self) {
         for topic in [
-            format!("{base}/+/set"),
+            format!("{}/+/set", self.config.base_topic),
             format!("{}/status", self.config.discovery_prefix),
         ] {
             if let Err(e) = self.client.subscribe(topic, QoS::AtLeastOnce).await {
                 warn!("mqtt subscribe failed: {e}");
             }
         }
+    }
+
+    /// Everything a freshly connected broker (or a restarted Home Assistant) needs.
+    async fn announce(&self) {
         if self.config.discovery {
             let unsupported = self.store.status().unsupported;
             for entity in entities(&self.model, &self.config, self.read_only) {
@@ -416,7 +420,9 @@ impl Context {
     async fn on_message(self: &Arc<Self>, topic: &str, payload: &[u8], retained: bool) {
         let text = String::from_utf8_lossy(payload).trim().to_string();
         if topic == format!("{}/status", self.config.discovery_prefix) {
-            if text == "online" {
+            // A retained `online` only repeats what was true before we connected, and
+            // connecting already announces everything.
+            if text == "online" && !retained {
                 info!("Home Assistant came online, announcing entities again");
                 let ctx = self.clone();
                 tokio::spawn(async move { ctx.announce().await });
@@ -514,7 +520,10 @@ pub async fn run(
             Ok(MqttEvent::Incoming(Packet::ConnAck(_))) => {
                 info!(host = %ctx.config.host, port = ctx.config.port, "mqtt connected");
                 let ctx = ctx.clone();
-                tokio::spawn(async move { ctx.announce().await });
+                tokio::spawn(async move {
+                    ctx.subscribe().await;
+                    ctx.announce().await;
+                });
             }
             Ok(MqttEvent::Incoming(Packet::Publish(publish))) => {
                 ctx.on_message(&publish.topic, &publish.payload, publish.retain)

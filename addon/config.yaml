@@ -1,7 +1,7 @@
 # Home Assistant app. The version has to match a release of Föhn:
 # the image is built from the binary of that release (see Dockerfile).
 name: Föhn
-version: "0.3.1"
+version: "0.3.2"
 slug: foehn
 description: Stiebel Eltron LWZ / Tecalor THZ heat pumps over the service interface (USB / serial)
 url: https://thorsten.github.io/foehn/
