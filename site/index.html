@@ -33,12 +33,12 @@
       <h1 class="wordmark">Föhn</h1>
       <p class="lede">Your Stiebel Eltron LWZ or Tecalor THZ heat pump, on REST, MQTT and Home Assistant.</p>
       <p class="standing">
-        A single binary for the Raspberry Pi, or an app for Home Assistant. Version 0.2
+        A single binary for the Raspberry Pi, or an app for Home Assistant. Version 0.3
         is tested against a simulator and not yet on a real heat pump, so it only reads
         until you allow more.
       </p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/thorsten/foehn/releases">Download 0.2.0</a>
+        <a class="button primary" href="https://github.com/thorsten/foehn/releases">Download 0.3.0</a>
         <a class="button" href="#try">Try it without a heat pump</a>
       </div>
     </div>
@@ -90,13 +90,14 @@
             <code>technician</code> variants.</li>
           <li>Offers a REST API to read values and write parameters.</li>
           <li>Publishes over MQTT and announces itself to Home Assistant: sensors, binary
-            sensors, and controls for writable parameters.</li>
+            sensors, controls for writable parameters, and a <code>climate</code> and a
+            <code>water_heater</code> entity.</li>
           <li>Connects through a serial port or through TCP (ser2net) and reconnects on its
             own.</li>
           <li>Reads only, unless you say otherwise in the configuration.</li>
         </ul>
         <p>
-          Not in 0.2: writing on the old <code>2.x</code> firmware (reading works), TLS for
+          Not in 0.3: writing on the old <code>2.x</code> firmware (reading works), TLS for
           MQTT, a web interface.
         </p>
       </div>
@@ -139,7 +140,7 @@ curl http://localhost:8580/api/v1/readings/sGlobal.outsideTemp</code></pre>
           <a href="https://github.com/thorsten/foehn/releases">releases page</a>:
         </p>
 <pre><code><span class="dim"># 64-bit system; take the armhf package for a 32-bit one</span>
-sudo apt install ./foehn_0.2.0-1_arm64.deb
+sudo apt install ./foehn_0.3.0-1_arm64.deb
 sudoedit /etc/foehn/config.toml    <span class="dim"># adjust port and firmware</span>
 sudo systemctl start foehn
 journalctl -u foehn -f</code></pre>
@@ -330,14 +331,14 @@ curl -X PUT -H 'Content-Type: application/json' -d '{"value": 21.5}' \
       <h2>Where the project stands</h2>
       <div class="body">
         <p>
-          Föhn is young. Version 0.2.0 came out in December 2026, and this is what has been
+          Föhn is young. Version 0.3.0 came out in December 2026, and this is what has been
           proven so far and what has not:
         </p>
         <ul class="proof">
           <li class="done">The wire protocol and the register tables of every firmware,
             checked against the sample telegrams quoted in the FHEM source.</li>
           <li class="done">Polling, reconnecting, the REST API, MQTT and Home Assistant
-            discovery, checked against the simulator by 37 automated tests.</li>
+            discovery, checked against the simulator by 41 automated tests.</li>
           <li class="open">A real heat pump. Nobody has run Föhn on one yet. Timing is the
             most likely place for surprises; the timeouts are adjustable.</li>
           <li class="open">Writing on real hardware, and writing on firmware <code>2.x</code>

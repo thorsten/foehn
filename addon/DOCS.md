@@ -3,7 +3,7 @@
 Föhn talks to the service interface of a Stiebel Eltron LWZ / Tecalor THZ heat pump and
 publishes what it reads over MQTT. Home Assistant picks the values up on its own.
 
-> Föhn 0.2 is not yet tested on a real heat pump. It only reads until you allow more.
+> Föhn 0.3 is not yet tested on a real heat pump. It only reads until you allow more.
 > Compare a few values with the display before you trust them.
 
 ## Before you start

@@ -7,6 +7,9 @@
 //! * `foehn/<register>` for registers with a single value
 //! * `foehn/<register>/<field>` for block registers
 //! * `foehn/<register>/set`: write a value
+//!
+//! On top of one entity per value there is a `climate` entity for heating circuit 1 and
+//! a `water_heater` entity. They use the same topics, mapped with templates.
 
 use std::sync::Arc;
 use std::time::Duration;
@@ -24,7 +27,8 @@ use crate::store::{Event, Reading, Store};
 /// One Home Assistant entity.
 #[derive(Debug, Clone)]
 pub struct Entity {
-    pub register: String,
+    /// Registers the entity reads from. It is withdrawn when the heat pump lacks one.
+    pub registers: Vec<String>,
     /// Discovery topic.
     pub topic: String,
     pub config: Json,
@@ -185,7 +189,7 @@ pub fn entities(model: &Model, config: &MqttConfig, read_only: bool) -> Vec<Enti
             };
 
             out.push(Entity {
-                register: register.name.clone(),
+                registers: vec![register.name.clone()],
                 topic: format!(
                     "{}/{component}/{node}/{}/config",
                     config.discovery_prefix,
@@ -194,6 +198,145 @@ pub fn entities(model: &Model, config: &MqttConfig, read_only: bool) -> Vec<Enti
                 config: entity,
             });
         }
+    }
+    out.extend(combined(model, config, read_only, &device));
+    out
+}
+
+/// Operating mode of the heat pump -> HVAC mode of Home Assistant, and back.
+const HVAC_MODE_STATE: &str = "{{ {'standby': 'off', 'automatic': 'auto'}.get(value, 'heat') }}";
+const HVAC_MODE_COMMAND: &str =
+    "{{ {'off': 'standby', 'auto': 'automatic', 'heat': 'DAYmode'}[value] }}";
+const HVAC_ACTION: &str = "{{ 'heating' if value == 'ON' else 'idle' }}";
+const DHW_MODE_STATE: &str = "{{ 'off' if value == 'standby' else 'heat_pump' }}";
+const DHW_MODE_COMMAND: &str = "{{ 'standby' if value == 'off' else 'automatic' }}";
+
+/// The `climate` and `water_heater` entities. Each one combines several registers that
+/// are also announced on their own. Firmware without one of the registers gets none.
+fn combined(model: &Model, config: &MqttConfig, read_only: bool, device: &Json) -> Vec<Entity> {
+    let base = &config.base_topic;
+    let node = slug(base);
+    let topic = |key: &str| state_topic(base, key);
+    let set_topic = |register: &str| format!("{base}/{register}/set");
+    let writable =
+        |register: &str| !read_only && model.register(register).is_some_and(|r| r.writable);
+    // State topic of a field, if this firmware has it.
+    let field = |register: &str, name: &str| {
+        let register = model.register(register)?;
+        let found = model.fields(register).iter().find(|f| f.name == name)?;
+        (found.kind != FieldKind::Na).then(|| topic(&model.key(register, name)))
+    };
+    // A setpoint: state topic, limits and step.
+    let setpoint = |name: &str| {
+        let register = model.register(name)?;
+        let value = model
+            .is_single(register)
+            .then(|| &model.fields(register)[0])?;
+        let parse = |t: &Option<String>| t.as_deref().and_then(|t| t.parse::<f64>().ok());
+        Some((
+            topic(name),
+            parse(&register.min)?,
+            parse(&register.max)?,
+            step(value),
+        ))
+    };
+    let modes: Vec<&str> = model.maps.opmode.values().map(String::as_str).collect();
+    let op_mode = field("pOpMode", "value").filter(|_| {
+        ["standby", "automatic", "DAYmode"]
+            .iter()
+            .all(|m| modes.contains(m))
+    });
+
+    let entity = |component: &str, id: &str, object: &str, name: &str| {
+        (
+            format!(
+                "{}/{component}/{node}/{object}/config",
+                config.discovery_prefix
+            ),
+            json!({
+                "name": name,
+                "unique_id": format!("{node}_{id}"),
+                "availability_topic": format!("{base}/status"),
+                "temperature_unit": "C",
+                "precision": 0.1,
+                "device": device,
+            }),
+        )
+    };
+
+    let mut out = Vec::new();
+
+    let room = "p01RoomTempDayHC1";
+    if let (Some((state, min, max, step)), Some(inside), Some(mode)) =
+        (setpoint(room), field("sGlobal", "insideTemp"), &op_mode)
+    {
+        let (discovery, mut entity) = entity("climate", "climate_hc1", "hc1", "Heating");
+        let mut registers = vec![room.to_string(), "sGlobal".into(), "pOpMode".into()];
+        let presets: Vec<&str> = modes
+            .iter()
+            .copied()
+            .filter(|m| !["standby", "automatic"].contains(m))
+            .collect();
+        entity["current_temperature_topic"] = json!(inside);
+        entity["temperature_state_topic"] = json!(state);
+        entity["min_temp"] = json!(min);
+        entity["max_temp"] = json!(max);
+        entity["temp_step"] = json!(step);
+        entity["modes"] = json!(["off", "auto", "heat"]);
+        entity["mode_state_topic"] = json!(mode);
+        entity["mode_state_template"] = json!(HVAC_MODE_STATE);
+        entity["preset_modes"] = json!(presets);
+        entity["preset_mode_state_topic"] = json!(mode);
+        entity["preset_mode_value_template"] = json!(format!(
+            "{{{{ value if value in {} else 'none' }}}}",
+            json!(presets)
+        ));
+        if let Some(heating) = field("sDisplay", "heatingHC") {
+            entity["action_topic"] = json!(heating);
+            entity["action_template"] = json!(HVAC_ACTION);
+            registers.push("sDisplay".into());
+        }
+        if writable(room) {
+            entity["temperature_command_topic"] = json!(set_topic(room));
+        }
+        if writable("pOpMode") {
+            entity["mode_command_topic"] = json!(set_topic("pOpMode"));
+            entity["mode_command_template"] = json!(HVAC_MODE_COMMAND);
+            entity["preset_mode_command_topic"] = json!(set_topic("pOpMode"));
+            entity["preset_mode_command_template"] =
+                json!("{{ 'automatic' if value == 'none' else value }}");
+        }
+        out.push(Entity {
+            registers,
+            topic: discovery,
+            config: entity,
+        });
+    }
+
+    let dhw = "p04DHWsetDayTemp";
+    if let (Some((state, min, max, _)), Some(tank), Some(mode)) =
+        (setpoint(dhw), field("sGlobal", "dhwTemp"), &op_mode)
+    {
+        let (discovery, mut entity) = entity("water_heater", "water_heater", "dhw", "Hot water");
+        entity["current_temperature_topic"] = json!(tank);
+        entity["temperature_state_topic"] = json!(state);
+        entity["min_temp"] = json!(min);
+        entity["max_temp"] = json!(max);
+        entity["modes"] = json!(["off", "heat_pump"]);
+        entity["mode_state_topic"] = json!(mode);
+        entity["mode_state_template"] = json!(DHW_MODE_STATE);
+        if writable(dhw) {
+            entity["temperature_command_topic"] = json!(set_topic(dhw));
+        }
+        if writable("pOpMode") {
+            entity["mode_command_topic"] = json!(set_topic("pOpMode"));
+            entity["mode_command_template"] = json!(DHW_MODE_COMMAND);
+        }
+        out.push(Entity {
+            registers: vec![dhw.to_string(), "sGlobal".into(), "pOpMode".into()],
+            topic: discovery,
+            config: entity,
+        });
     }
     out
 }
@@ -245,7 +388,7 @@ impl Context {
             let unsupported = self.store.status().unsupported;
             for entity in entities(&self.model, &self.config, self.read_only) {
                 // An empty config removes an entity that was announced earlier.
-                let payload = if unsupported.contains(&entity.register) {
+                let payload = if entity.registers.iter().any(|r| unsupported.contains(r)) {
                     String::new()
                 } else {
                     entity.config.to_string()
@@ -264,7 +407,7 @@ impl Context {
             return;
         }
         for entity in entities(&self.model, &self.config, self.read_only) {
-            if entity.register == register {
+            if entity.registers.iter().any(|r| r == register) {
                 self.publish(entity.topic, String::new()).await;
             }
         }
@@ -451,9 +594,101 @@ mod tests {
     }
 
     #[test]
+    fn climate_combines_room_setpoint_inside_temperature_and_operating_mode() {
+        let model = Model::new(Firmware::V539);
+        let all = entities(&model, &MqttConfig::default(), false);
+
+        let climate = find(&all, "foehn_climate_hc1");
+        assert_eq!(climate.topic, "homeassistant/climate/foehn/hc1/config");
+        let config = &climate.config;
+        assert_eq!(
+            config["current_temperature_topic"],
+            "foehn/sGlobal/insideTemp"
+        );
+        assert_eq!(config["temperature_state_topic"], "foehn/p01RoomTempDayHC1");
+        assert_eq!(
+            config["temperature_command_topic"],
+            "foehn/p01RoomTempDayHC1/set"
+        );
+        assert_eq!(config["min_temp"], 12.0);
+        assert_eq!(config["max_temp"], 30.0);
+        assert_eq!(config["temp_step"], 0.1);
+        assert_eq!(config["temperature_unit"], "C");
+        assert_eq!(config["modes"], json!(["off", "auto", "heat"]));
+        assert_eq!(config["mode_state_topic"], "foehn/pOpMode");
+        assert_eq!(config["mode_command_topic"], "foehn/pOpMode/set");
+        assert_eq!(
+            config["preset_modes"],
+            json!(["emergency", "manual", "DAYmode", "setback", "DHWmode"])
+        );
+        assert_eq!(config["preset_mode_command_topic"], "foehn/pOpMode/set");
+        assert_eq!(config["action_topic"], "foehn/sDisplay/heatingHC");
+        assert_eq!(config["availability_topic"], "foehn/status");
+        assert_eq!(config["device"]["identifiers"], json!(["foehn"]));
+    }
+
+    #[test]
+    fn water_heater_combines_dhw_setpoint_and_tank_temperature() {
+        let model = Model::new(Firmware::V539);
+        let all = entities(&model, &MqttConfig::default(), false);
+
+        let dhw = find(&all, "foehn_water_heater");
+        assert_eq!(dhw.topic, "homeassistant/water_heater/foehn/dhw/config");
+        let config = &dhw.config;
+        assert_eq!(config["current_temperature_topic"], "foehn/sGlobal/dhwTemp");
+        assert_eq!(config["temperature_state_topic"], "foehn/p04DHWsetDayTemp");
+        assert_eq!(
+            config["temperature_command_topic"],
+            "foehn/p04DHWsetDayTemp/set"
+        );
+        assert_eq!(config["min_temp"], 10.0);
+        assert_eq!(config["max_temp"], 55.0);
+        assert_eq!(config["modes"], json!(["off", "heat_pump"]));
+        assert_eq!(config["mode_state_topic"], "foehn/pOpMode");
+        assert_eq!(config["mode_command_topic"], "foehn/pOpMode/set");
+    }
+
+    #[test]
+    fn climate_and_water_heater_depend_on_all_their_registers() {
+        let model = Model::new(Firmware::V539);
+        let all = entities(&model, &MqttConfig::default(), false);
+        assert_eq!(
+            find(&all, "foehn_climate_hc1").registers,
+            ["p01RoomTempDayHC1", "sGlobal", "pOpMode", "sDisplay"]
+        );
+        assert_eq!(
+            find(&all, "foehn_water_heater").registers,
+            ["p04DHWsetDayTemp", "sGlobal", "pOpMode"]
+        );
+    }
+
+    #[test]
+    fn old_firmware_announces_no_climate_or_water_heater() {
+        for firmware in Firmware::ALL.into_iter().filter(|f| f.is_v2()) {
+            let all = entities(&Model::new(firmware), &MqttConfig::default(), false);
+            assert!(
+                all.iter()
+                    .all(|e| !e.topic.contains("/climate/") && !e.topic.contains("/water_heater/")),
+                "{firmware}"
+            );
+        }
+    }
+
+    #[test]
     fn read_only_announces_no_controls() {
         let model = Model::new(Firmware::V539);
         let all = entities(&model, &MqttConfig::default(), true);
+        for entity in &all {
+            for key in entity.config.as_object().unwrap().keys() {
+                assert!(!key.ends_with("command_topic"), "{} {key}", entity.topic);
+            }
+        }
+        // Still there, as displays.
+        assert_eq!(
+            find(&all, "foehn_climate_hc1").config["temperature_state_topic"],
+            "foehn/p01RoomTempDayHC1"
+        );
+        find(&all, "foehn_water_heater");
         assert!(all.iter().all(|e| e.config.get("command_topic").is_none()));
         assert!(
             find(&all, "foehn_popmode")

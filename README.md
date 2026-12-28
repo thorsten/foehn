@@ -13,7 +13,7 @@ Website: <https://thorsten.github.io/foehn/>
 *Föhn* is the warm wind that comes down from the Alps. The LWZ moves warm air through the house,
 so the name was hard to resist. The crate and the binary are called `foehn`.
 
-> **Status: 0.2, not yet tested on a real heat pump.** Protocol and register tables are ported
+> **Status: 0.3, not yet tested on a real heat pump.** Protocol and register tables are ported
 > from the FHEM module and tested against a simulator and the sample telegrams quoted in FHEM.
 > Start read-only (the default) and compare the values with your display before you trust them.
 
@@ -25,19 +25,19 @@ so the name was hard to resist. The crate and the binary are called `foehn`.
   `5.39` and the two `technician` variants.
 - REST API to read values and write parameters.
 - MQTT with Home Assistant discovery: sensors, binary sensors, and `number` / `select` / `text`
-  entities for writable parameters.
+  entities for writable parameters, plus a `climate` and a `water_heater` entity.
 - Connects through a serial port or through TCP (ser2net), reconnects on its own.
 - Read-only unless you say otherwise.
 - Built-in simulator (`port = "sim://"`) to try everything without touching the heat pump.
 
-Not in 0.2: writing on the old `2.x` firmware (reading works), TLS for MQTT, a web interface.
+Not in 0.3: writing on the old `2.x` firmware (reading works), TLS for MQTT, a web interface.
 
 ## Install
 
 On Raspberry Pi OS, Debian and Ubuntu, download the package from the releases page:
 
 ```sh
-sudo apt install ./foehn_0.2.0-1_arm64.deb    # 64-bit system; armhf for a 32-bit one
+sudo apt install ./foehn_0.3.0-1_arm64.deb    # 64-bit system; armhf for a 32-bit one
 sudoedit /etc/foehn/config.toml               # adjust port and firmware
 sudo systemctl start foehn
 journalctl -u foehn -f
@@ -190,6 +190,16 @@ The [app](#home-assistant-app) finds the broker on its own.
 With `discovery = true` the heat pump then shows up as one device with all its entities. The
 weekly programs and values of unknown meaning are announced disabled; enable what you need.
 With `read_only = true` parameters appear as sensors instead of controls.
+
+On firmware `4.39` and `5.39` two entities combine several values into one card:
+
+- **Heating** (`climate`): inside temperature, the day setpoint of heating circuit 1
+  (`p01RoomTempDayHC1`) and the operating mode. `off` is `standby`, `auto` is `automatic`,
+  `heat` is `DAYmode`. The other operating modes are presets.
+- **Hot water** (`water_heater`): tank temperature and the day setpoint (`p04DHWsetDayTemp`).
+
+The operating mode belongs to the whole heat pump. Switching **Hot water** to `off` puts the
+heat pump into `standby`, and that stops the heating as well.
 
 ## How it works
 
