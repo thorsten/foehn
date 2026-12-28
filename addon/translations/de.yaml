@@ -1,0 +1,73 @@
+configuration:
+  device:
+    name: Serielle Schnittstelle
+    description: Der USB- oder serielle Adapter, der an der Service-Schnittstelle der Wärmepumpe hängt.
+  port:
+    name: Anderer Anschluss
+    description: >-
+      Statt einer seriellen Schnittstelle: "tcp://host:port" für eine ser2net-Brücke oder
+      "sim://" für den eingebauten Simulator. Hat Vorrang vor der seriellen Schnittstelle.
+  firmware:
+    name: Firmware
+    description: Registertabelle, dieselben Werte wie das FHEM-Attribut "firmware". Ohne Attribut nimmt FHEM 4.39.
+  read_only:
+    name: Nur lesen
+    description: Es wird nie etwas in die Wärmepumpe geschrieben. Ausschalten, um Parameter einstellen zu können; dafür ist ein API-Token nötig.
+  api_token:
+    name: API-Token
+    description: >-
+      Anfragen an die REST-API, die mit der Wärmepumpe sprechen, brauchen den Header
+      "Authorization: Bearer <token>". Pflicht, wenn "Nur lesen" aus ist.
+  mqtt_host:
+    name: MQTT-Broker
+    description: Leer lassen, um den Broker von Home Assistant (das Mosquitto-Add-on) zu verwenden.
+  mqtt_port:
+    name: MQTT-Port
+    description: Nur bei eigenem Broker. Leer bedeutet 1883.
+  mqtt_username:
+    name: MQTT-Benutzer
+    description: Nur bei eigenem Broker.
+  mqtt_password:
+    name: MQTT-Passwort
+    description: Nur bei eigenem Broker.
+  base_topic:
+    name: MQTT-Topic
+    description: Unter diesem Topic werden alle Werte veröffentlicht.
+  device_name:
+    name: Gerätename
+    description: Name der Wärmepumpe in Home Assistant.
+  baud:
+    name: Baudrate
+    description: 115200, wenn in der FHEM-Konfiguration nichts anderes steht.
+  timeout_ms:
+    name: Timeout (ms)
+    description: Wie lange auf eine Antwort der Wärmepumpe gewartet wird.
+  request_gap_ms:
+    name: Pause zwischen Anfragen (ms)
+    description: Pause zwischen zwei Anfragen an die Wärmepumpe.
+  poll_status:
+    name: Intervall für Statuswerte (s)
+    description: Temperaturen, Pumpen, Lüfter. 0 liest einmal nach dem Verbinden.
+  poll_energy:
+    name: Intervall für Energiezähler (s)
+    description: 0 liest einmal nach dem Verbinden.
+  poll_slow:
+    name: Intervall für langsame Werte (s)
+    description: Betriebsstunden, Fehlerliste, Firmware. 0 liest einmal nach dem Verbinden.
+  poll_parameters:
+    name: Intervall für Parameter (s)
+    description: Einstellungen wie p01RoomTempDayHC1. 0 liest einmal nach dem Verbinden.
+  poll_programs:
+    name: Intervall für Wochenprogramme (s)
+    description: 0 liest einmal nach dem Verbinden.
+  poll_exclude:
+    name: Register, die nicht gelesen werden
+    description: Register, die nie automatisch gelesen werden, zum Beispiel sSol ohne Solaranlage.
+  poll_registers:
+    name: Intervalle pro Register
+    description: Überschreibt das Intervall einzelner Register, zum Beispiel name sGlobal, seconds 30.
+  log_level:
+    name: Log-Level
+    description: Die Stufe trace protokolliert jedes Telegramm.
+network:
+  8580/tcp: REST-API

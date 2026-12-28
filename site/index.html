@@ -33,11 +33,12 @@
       <h1 class="wordmark">Föhn</h1>
       <p class="lede">Your Stiebel Eltron LWZ or Tecalor THZ heat pump, on REST, MQTT and Home Assistant.</p>
       <p class="standing">
-        A single binary for the Raspberry Pi. Version 0.1 is tested against a simulator and
-        not yet on a real heat pump, so it only reads until you allow more.
+        A single binary for the Raspberry Pi, or an add-on for Home Assistant. Version 0.2
+        is tested against a simulator and not yet on a real heat pump, so it only reads
+        until you allow more.
       </p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/thorsten/foehn/releases">Download 0.1.0</a>
+        <a class="button primary" href="https://github.com/thorsten/foehn/releases">Download 0.2.0</a>
         <a class="button" href="#try">Try it without a heat pump</a>
       </div>
     </div>
@@ -95,7 +96,7 @@
           <li>Reads only, unless you say otherwise in the configuration.</li>
         </ul>
         <p>
-          Not in 0.1: writing on the old <code>2.x</code> firmware (reading works), TLS for
+          Not in 0.2: writing on the old <code>2.x</code> firmware (reading works), TLS for
           MQTT, a web interface.
         </p>
       </div>
@@ -138,7 +139,7 @@ curl http://localhost:8580/api/v1/readings/sGlobal.outsideTemp</code></pre>
           <a href="https://github.com/thorsten/foehn/releases">releases page</a>:
         </p>
 <pre><code><span class="dim"># 64-bit system; take the armhf package for a 32-bit one</span>
-sudo apt install ./foehn_0.1.0-1_arm64.deb
+sudo apt install ./foehn_0.2.0-1_arm64.deb
 sudoedit /etc/foehn/config.toml    <span class="dim"># adjust port and firmware</span>
 sudo systemctl start foehn
 journalctl -u foehn -f</code></pre>
@@ -169,6 +170,40 @@ sudo cp config.example.toml /etc/foehn/config.toml
 sudoedit /etc/foehn/config.toml    <span class="dim"># adjust port and firmware</span>
 sudo cp foehn.service /etc/systemd/system/
 sudo systemctl enable --now foehn</code></pre>
+
+        <h3 id="add-on">As a Home Assistant add-on</h3>
+        <p>
+          If Home Assistant OS, or a supervised installation, runs on the machine the heat
+          pump is plugged into, Föhn can run as an add-on. It needs no Raspberry Pi of its
+          own and no shell.
+        </p>
+        <ol>
+          <li>Install the <strong>Mosquitto broker</strong> add-on and set up the
+            <strong>MQTT</strong> integration.</li>
+          <li>Open <i>Settings, Add-ons, Add-on Store</i>, then <i>Repositories</i> in the
+            menu at the top right. Add <code>https://github.com/thorsten/foehn</code> and
+            install <strong>Föhn</strong>. Or let
+            <a href="https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fthorsten%2Ffoehn">Home
+            Assistant add the repository</a> for you. Newer versions of Home Assistant call
+            add-ons <i>apps</i>.</li>
+          <li>In the configuration of the add-on, choose the serial port and the firmware.
+            Take the port that starts with <code>/dev/serial/by-id/</code> if there is one;
+            it stays the same when you plug in other USB devices.</li>
+          <li>Start it. The heat pump shows up under <i>Settings, Devices &amp; services,
+            MQTT</i>.</li>
+        </ol>
+        <p>
+          The add-on asks Home Assistant for the MQTT broker and its password, so there is no
+          <code>config.toml</code> to write: its options are the settings described below.
+          The REST API is on port 8580 of the Home Assistant machine. Everything else is in
+          the <a href="https://github.com/thorsten/foehn/blob/main/addon/DOCS.md">documentation
+          of the add-on</a>.
+        </p>
+        <p>
+          The add-on runs on 64-bit ARM (Raspberry Pi 3, 4 and 5) and on x86-64. Home
+          Assistant builds its image on your machine from the release binary of Föhn. Home
+          Assistant Container has no add-ons; run Föhn next to it as described above.
+        </p>
 
         <h3>Configuration</h3>
         <p>
@@ -269,6 +304,9 @@ curl -X PUT -H 'Content-Type: application/json' -d '{"value": 21.5}' \
           announced disabled; enable what you need. As long as Föhn only reads, parameters
           appear as sensors instead of controls.
         </p>
+        <p>
+          The <a href="#add-on">add-on</a> finds the broker on its own.
+        </p>
         <p>With <code>base_topic = "foehn"</code>:</p>
         <div class="scroll">
           <table>
@@ -292,14 +330,14 @@ curl -X PUT -H 'Content-Type: application/json' -d '{"value": 21.5}' \
       <h2>Where the project stands</h2>
       <div class="body">
         <p>
-          Föhn is young. Version 0.1.0 came out in December 2026, and this is what has been
+          Föhn is young. Version 0.2.0 came out in December 2026, and this is what has been
           proven so far and what has not:
         </p>
         <ul class="proof">
           <li class="done">The wire protocol and the register tables of every firmware,
             checked against the sample telegrams quoted in the FHEM source.</li>
           <li class="done">Polling, reconnecting, the REST API, MQTT and Home Assistant
-            discovery, checked against the simulator by 31 automated tests.</li>
+            discovery, checked against the simulator by 37 automated tests.</li>
           <li class="open">A real heat pump. Nobody has run Föhn on one yet. Timing is the
             most likely place for surprises; the timeouts are adjustable.</li>
           <li class="open">Writing on real hardware, and writing on firmware <code>2.x</code>
@@ -307,8 +345,8 @@ curl -X PUT -H 'Content-Type: application/json' -d '{"value": 21.5}' \
         </ul>
         <p>
           Planned after that: Prometheus metrics, live values as server-sent events, TLS for
-          MQTT, a parameter backup, a Docker image and a Home Assistant add-on, and register
-          tables of your own for firmware FHEM does not know.
+          MQTT, a parameter backup, a Docker image, and register tables of your own for
+          firmware FHEM does not know.
         </p>
         <div class="note">
           <p>

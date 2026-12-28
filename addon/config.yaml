@@ -1,0 +1,62 @@
+# Home Assistant add-on. The version has to match a release of Föhn:
+# the image is built from the binary of that release (see Dockerfile).
+name: Föhn
+version: "0.2.0"
+slug: foehn
+description: Stiebel Eltron LWZ / Tecalor THZ heat pumps over the service interface (USB / serial)
+url: https://thorsten.github.io/foehn/
+arch:
+  - aarch64
+  - amd64
+init: false
+# Serial ports of the host, including USB adapters.
+uart: true
+# Uses the broker of the Mosquitto add-on when there is one.
+services:
+  - mqtt:want
+ports:
+  8580/tcp: 8580
+ports_description:
+  8580/tcp: REST API
+options:
+  firmware: null
+  read_only: true
+  base_topic: foehn
+  device_name: Heat pump
+  baud: 115200
+  timeout_ms: 1000
+  request_gap_ms: 500
+  poll_status: 60
+  poll_energy: 900
+  poll_slow: 3600
+  poll_parameters: 21600
+  poll_programs: 0
+  poll_exclude: []
+  poll_registers: []
+  log_level: info
+schema:
+  device: device(subsystem=tty)?
+  port: str?
+  firmware: list(2.06|2.14|2.14j|4.39|4.39technician|5.39|5.39technician)
+  read_only: bool
+  api_token: password?
+  mqtt_host: str?
+  mqtt_port: port?
+  mqtt_username: str?
+  mqtt_password: password?
+  base_topic: str
+  device_name: str
+  baud: int
+  timeout_ms: int(1,)
+  request_gap_ms: int(0,)
+  poll_status: int(0,)
+  poll_energy: int(0,)
+  poll_slow: int(0,)
+  poll_parameters: int(0,)
+  poll_programs: int(0,)
+  poll_exclude:
+    - str
+  poll_registers:
+    - name: str
+      seconds: int(0,)
+  log_level: list(info|debug|trace)

@@ -1,0 +1,4 @@
+# Makes this repository an add-on repository for Home Assistant, see addon/.
+name: Föhn
+url: https://github.com/thorsten/foehn
+maintainer: Thorsten Rinne <thorsten@phpmyfaq.de>

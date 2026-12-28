@@ -4,7 +4,8 @@ A small daemon that connects **Stiebel Eltron LWZ / Tecalor THZ** heat pumps to 
 the house. It talks to the service interface of the heat pump (USB / serial), and offers what it
 reads as a **REST API** and over **MQTT**, including automatic discovery in **Home Assistant**.
 
-Föhn is a single binary written in Rust, made for a Raspberry Pi. Think of it as the THZ module
+Föhn is a single binary written in Rust, made for a Raspberry Pi. It also runs as a
+[Home Assistant add-on](#home-assistant-add-on). Think of it as the THZ module
 of [FHEM](https://fhem.de) without the rest of FHEM (and without Perl).
 
 Website: <https://thorsten.github.io/foehn/>
@@ -12,7 +13,7 @@ Website: <https://thorsten.github.io/foehn/>
 *Föhn* is the warm wind that comes down from the Alps. The LWZ moves warm air through the house,
 so the name was hard to resist. The crate and the binary are called `foehn`.
 
-> **Status: 0.1, not yet tested on a real heat pump.** Protocol and register tables are ported
+> **Status: 0.2, not yet tested on a real heat pump.** Protocol and register tables are ported
 > from the FHEM module and tested against a simulator and the sample telegrams quoted in FHEM.
 > Start read-only (the default) and compare the values with your display before you trust them.
 
@@ -29,14 +30,14 @@ so the name was hard to resist. The crate and the binary are called `foehn`.
 - Read-only unless you say otherwise.
 - Built-in simulator (`port = "sim://"`) to try everything without touching the heat pump.
 
-Not in 0.1: writing on the old `2.x` firmware (reading works), TLS for MQTT, a web interface.
+Not in 0.2: writing on the old `2.x` firmware (reading works), TLS for MQTT, a web interface.
 
 ## Install
 
 On Raspberry Pi OS, Debian and Ubuntu, download the package from the releases page:
 
 ```sh
-sudo apt install ./foehn_0.1.0-1_arm64.deb    # 64-bit system; armhf for a 32-bit one
+sudo apt install ./foehn_0.2.0-1_arm64.deb    # 64-bit system; armhf for a 32-bit one
 sudoedit /etc/foehn/config.toml               # adjust port and firmware
 sudo systemctl start foehn
 journalctl -u foehn -f
@@ -67,6 +68,27 @@ sudo cp dist/foehn.service /etc/systemd/system/
 sudo systemctl enable --now foehn
 journalctl -u foehn -f
 ```
+
+### Home Assistant add-on
+
+If Home Assistant OS (or a supervised installation) runs on the machine the heat pump is
+plugged into, Föhn can run as an add-on. No Raspberry Pi of its own, no shell:
+
+1. Install the **Mosquitto broker** add-on and set up the **MQTT** integration.
+2. *Settings → Add-ons → Add-on Store → ⋮ → Repositories*, add
+   `https://github.com/thorsten/foehn` and install **Föhn**. Newer versions of Home
+   Assistant call add-ons *apps*.
+3. In the configuration of the add-on, choose the serial port (the entry that starts with
+   `/dev/serial/by-id/`, if there is one) and the firmware.
+4. Start it. The heat pump shows up under *Settings → Devices & services → MQTT*.
+
+The add-on asks Home Assistant for the MQTT broker and its password, so there is no
+`config.toml` to write; its options are the settings described below. The REST API is on
+port 8580 of the Home Assistant machine. Details are in [`addon/DOCS.md`](addon/DOCS.md).
+
+The add-on runs on 64-bit ARM (Raspberry Pi 3 / 4 / 5) and on x86-64. Home Assistant builds
+its image on your machine from the release binary of Föhn. With Home Assistant Container
+there are no add-ons; run Föhn next to it as described above.
 
 ### Coming from FHEM
 
@@ -164,6 +186,7 @@ With `base_topic = "foehn"`:
 Values are plain text (`3.2`, `ON` / `OFF`, `automatic`) and retained.
 
 Home Assistant needs an MQTT broker (for example the Mosquitto add-on) and the MQTT integration.
+The [add-on](#home-assistant-add-on) finds the broker on its own.
 With `discovery = true` the heat pump then shows up as one device with all its entities. The
 weekly programs and values of unknown meaning are announced disabled; enable what you need.
 With `read_only = true` parameters appear as sensors instead of controls.
@@ -182,6 +205,8 @@ With `read_only = true` parameters appear as sensors instead of controls.
   The tables are in `data/thz-registers.json`.
 - `device.rs`: the only task that talks to the heat pump. Polls, executes commands, reconnects.
 - `sim.rs`: a pretend heat pump for tests and for trying things out.
+- `addon/`: the Home Assistant add-on. `run.sh` turns the add-on options into a configuration
+  file and starts Föhn; `repository.yaml` makes this repository an add-on repository.
 
 To update the register tables after a change in FHEM:
 

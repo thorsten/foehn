@@ -1,6 +1,6 @@
 [package]
 name = "foehn"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 description = "Bridge between Stiebel Eltron LWZ / Tecalor THZ heat pumps and REST, MQTT and Home Assistant"
 license = "GPL-2.0-or-later"

@@ -1,0 +1,73 @@
+configuration:
+  device:
+    name: Serial port
+    description: The USB or serial adapter that is connected to the service interface of the heat pump.
+  port:
+    name: Other port
+    description: >-
+      Instead of a serial port: "tcp://host:port" for a ser2net bridge, or "sim://" for the
+      built-in simulator. Wins over the serial port.
+  firmware:
+    name: Firmware
+    description: Register table to use, the same values as the FHEM attribute "firmware". FHEM uses 4.39 when it is not set.
+  read_only:
+    name: Read only
+    description: Nothing is ever written to the heat pump. Turn it off to get controls for the parameters; this needs an API token.
+  api_token:
+    name: API token
+    description: >-
+      Requests to the REST API that talk to the heat pump need the header
+      "Authorization: Bearer <token>". Required when "Read only" is off.
+  mqtt_host:
+    name: MQTT broker
+    description: Leave empty to use the broker of Home Assistant (the Mosquitto add-on).
+  mqtt_port:
+    name: MQTT port
+    description: Only with a broker of your own. 1883 when empty.
+  mqtt_username:
+    name: MQTT user
+    description: Only with a broker of your own.
+  mqtt_password:
+    name: MQTT password
+    description: Only with a broker of your own.
+  base_topic:
+    name: MQTT topic
+    description: All values are published below this topic.
+  device_name:
+    name: Device name
+    description: Name of the heat pump in Home Assistant.
+  baud:
+    name: Baud rate
+    description: 115200, unless your FHEM configuration says something else.
+  timeout_ms:
+    name: Timeout (ms)
+    description: How long to wait for an answer of the heat pump.
+  request_gap_ms:
+    name: Pause between requests (ms)
+    description: Pause between two requests to the heat pump.
+  poll_status:
+    name: Interval for status values (s)
+    description: Temperatures, pumps, fans. 0 reads once after connecting.
+  poll_energy:
+    name: Interval for energy counters (s)
+    description: 0 reads once after connecting.
+  poll_slow:
+    name: Interval for slow values (s)
+    description: Operating hours, fault list, firmware. 0 reads once after connecting.
+  poll_parameters:
+    name: Interval for parameters (s)
+    description: Settings such as p01RoomTempDayHC1. 0 reads once after connecting.
+  poll_programs:
+    name: Interval for weekly programs (s)
+    description: 0 reads once after connecting.
+  poll_exclude:
+    name: Registers not to read
+    description: Registers that are never read automatically, for example sSol without a solar system.
+  poll_registers:
+    name: Intervals per register
+    description: Overrides the interval of single registers, for example name sGlobal, seconds 30.
+  log_level:
+    name: Log level
+    description: The level trace logs every telegram.
+network:
+  8580/tcp: REST API
