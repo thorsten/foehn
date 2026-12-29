@@ -147,9 +147,11 @@ curl http://localhost:8580/api/v1/readings/sGlobal.outsideTemp</code></pre>
       <div class="body">
         <p>
           On Raspberry Pi OS, Debian and Ubuntu, download the package from the
-          <a href="https://github.com/thorsten/foehn/releases">releases page</a>:
+          <a href="https://github.com/thorsten/foehn/releases">releases page</a> and
+          install it:
         </p>
 <pre><code><span class="dim"># 64-bit system; take the armhf package for a 32-bit one</span>
+wget https://github.com/thorsten/foehn/releases/download/v0.3.3/foehn_0.3.3-1_arm64.deb
 sudo apt install ./foehn_0.3.3-1_arm64.deb
 sudoedit /etc/foehn/config.toml    <span class="dim"># adjust port and firmware</span>
 sudo systemctl start foehn
@@ -181,6 +183,26 @@ sudo cp config.example.toml /etc/foehn/config.toml
 sudoedit /etc/foehn/config.toml    <span class="dim"># adjust port and firmware</span>
 sudo cp foehn.service /etc/systemd/system/
 sudo systemctl enable --now foehn</code></pre>
+
+        <h3 id="update">Update</h3>
+        <p>
+          Download the package of the new version and install it over the old one. Your
+          <code>/etc/foehn/config.toml</code> stays as it is. If <code>apt</code> asks about
+          the file, keep your version.
+        </p>
+<pre><code>wget https://github.com/thorsten/foehn/releases/download/v0.3.3/foehn_0.3.3-1_arm64.deb
+sudo apt install ./foehn_0.3.3-1_arm64.deb
+sudo systemctl restart foehn
+foehn --version</code></pre>
+        <p>
+          Without a package, download the new archive, unpack it and replace the binary:
+        </p>
+<pre><code>sudo install foehn /usr/local/bin/
+sudo systemctl restart foehn</code></pre>
+        <p>
+          The Home Assistant app shows an update under <i>Settings, Apps</i> as soon as a
+          new version is out. The <a href="changelog.html">changelog</a> lists what changed.
+        </p>
 
         <h3 id="app">As a Home Assistant app</h3>
         <p>

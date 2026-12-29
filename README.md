@@ -40,7 +40,9 @@ Not in 0.3: writing on the old `2.x` firmware (reading works), TLS for MQTT, a w
 On Raspberry Pi OS, Debian and Ubuntu, download the package from the releases page:
 
 ```sh
-sudo apt install ./foehn_0.3.3-1_arm64.deb    # 64-bit system; armhf for a 32-bit one
+# 64-bit system; take the armhf package for a 32-bit one
+wget https://github.com/thorsten/foehn/releases/download/v0.3.3/foehn_0.3.3-1_arm64.deb
+sudo apt install ./foehn_0.3.3-1_arm64.deb
 sudoedit /etc/foehn/config.toml               # adjust port and firmware
 sudo systemctl start foehn
 journalctl -u foehn -f
@@ -71,6 +73,27 @@ sudo cp dist/foehn.service /etc/systemd/system/
 sudo systemctl enable --now foehn
 journalctl -u foehn -f
 ```
+
+### Update
+
+Download the package of the new version and install it over the old one. Your
+`/etc/foehn/config.toml` stays as it is. If `apt` asks about the file, keep your version.
+
+```sh
+wget https://github.com/thorsten/foehn/releases/download/v0.3.3/foehn_0.3.3-1_arm64.deb
+sudo apt install ./foehn_0.3.3-1_arm64.deb
+sudo systemctl restart foehn
+foehn --version
+```
+
+Without a package, download the new archive, unpack it and replace the binary:
+
+```sh
+sudo install foehn /usr/local/bin/
+sudo systemctl restart foehn
+```
+
+The Home Assistant app shows an update under *Settings → Apps* as soon as a new version is out.
 
 ### Home Assistant app
 
