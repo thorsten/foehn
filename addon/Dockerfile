@@ -1,7 +1,7 @@
 # The release binaries of Föhn are linked statically, so the image only adds what
 # run.sh needs. The Supervisor passes BUILD_ARCH and BUILD_VERSION (the version in
 # config.yaml); a plain `docker build --build-arg BUILD_VERSION=0.3.3 .` works too.
-FROM alpine:3.22
+FROM alpine:3.25
 
 ARG BUILD_ARCH
 ARG BUILD_VERSION
