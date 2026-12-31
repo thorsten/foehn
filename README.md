@@ -41,8 +41,8 @@ On Raspberry Pi OS, Debian and Ubuntu, download the package from the releases pa
 
 ```sh
 # 64-bit system; take the armhf package for a 32-bit one
-wget https://github.com/thorsten/foehn/releases/download/v0.3.3/foehn_0.3.3-1_arm64.deb
-sudo apt install ./foehn_0.3.3-1_arm64.deb
+wget https://github.com/thorsten/foehn/releases/download/v0.3.4/foehn_0.3.4-1_arm64.deb
+sudo apt install ./foehn_0.3.4-1_arm64.deb
 sudoedit /etc/foehn/config.toml               # adjust port and firmware
 sudo systemctl start foehn
 journalctl -u foehn -f
@@ -80,8 +80,8 @@ Download the package of the new version and install it over the old one. Your
 `/etc/foehn/config.toml` stays as it is. If `apt` asks about the file, keep your version.
 
 ```sh
-wget https://github.com/thorsten/foehn/releases/download/v0.3.3/foehn_0.3.3-1_arm64.deb
-sudo apt install ./foehn_0.3.3-1_arm64.deb
+wget https://github.com/thorsten/foehn/releases/download/v0.3.4/foehn_0.3.4-1_arm64.deb
+sudo apt install ./foehn_0.3.4-1_arm64.deb
 sudo systemctl restart foehn
 foehn --version
 ```
@@ -221,7 +221,8 @@ On firmware `4.39`, `5.09` and `5.39` two entities combine several values into o
 
 - **Heating** (`climate`): inside temperature, the day setpoint of heating circuit 1
   (`p01RoomTempDayHC1`) and the operating mode. `off` is `standby`, `auto` is `automatic`,
-  `heat` is `DAYmode`. The other operating modes are presets.
+  `heat` is `DAYmode`. The other operating modes are presets (only with
+  `read_only = false`).
 - **Hot water** (`water_heater`): tank temperature and the day setpoint (`p04DHWsetDayTemp`).
 
 The operating mode belongs to the whole heat pump. Switching **Hot water** to `off` puts the

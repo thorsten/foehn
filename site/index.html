@@ -46,7 +46,7 @@
         until you allow more.
       </p>
       <div class="actions">
-        <a class="button primary" href="https://github.com/thorsten/foehn/releases">Download 0.3.3</a>
+        <a class="button primary" href="https://github.com/thorsten/foehn/releases">Download 0.3.4</a>
         <a class="button" href="#try">Try it without a heat pump</a>
       </div>
     </div>
@@ -151,8 +151,8 @@ curl http://localhost:8580/api/v1/readings/sGlobal.outsideTemp</code></pre>
           install it:
         </p>
 <pre><code><span class="dim"># 64-bit system; take the armhf package for a 32-bit one</span>
-wget https://github.com/thorsten/foehn/releases/download/v0.3.3/foehn_0.3.3-1_arm64.deb
-sudo apt install ./foehn_0.3.3-1_arm64.deb
+wget https://github.com/thorsten/foehn/releases/download/v0.3.4/foehn_0.3.4-1_arm64.deb
+sudo apt install ./foehn_0.3.4-1_arm64.deb
 sudoedit /etc/foehn/config.toml    <span class="dim"># adjust port and firmware</span>
 sudo systemctl start foehn
 journalctl -u foehn -f</code></pre>
@@ -190,8 +190,8 @@ sudo systemctl enable --now foehn</code></pre>
           <code>/etc/foehn/config.toml</code> stays as it is. If <code>apt</code> asks about
           the file, keep your version.
         </p>
-<pre><code>wget https://github.com/thorsten/foehn/releases/download/v0.3.3/foehn_0.3.3-1_arm64.deb
-sudo apt install ./foehn_0.3.3-1_arm64.deb
+<pre><code>wget https://github.com/thorsten/foehn/releases/download/v0.3.4/foehn_0.3.4-1_arm64.deb
+sudo apt install ./foehn_0.3.4-1_arm64.deb
 sudo systemctl restart foehn
 foehn --version</code></pre>
         <p>
@@ -363,7 +363,7 @@ curl -X PUT -H 'Content-Type: application/json' -d '{"value": 21.5}' \
       <h2>Where the project stands</h2>
       <div class="body">
         <p>
-          Föhn is young. Version 0.3.3 came out in December 2026 (see the
+          Föhn is young. Version 0.3.4 came out in December 2026 (see the
           <a href="changelog.html">changelog</a>), and this is what has been proven so far
           and what has not:
         </p>

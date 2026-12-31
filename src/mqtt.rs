@@ -285,12 +285,6 @@ fn combined(model: &Model, config: &MqttConfig, read_only: bool, device: &Json) 
         entity["modes"] = json!(["off", "auto", "heat"]);
         entity["mode_state_topic"] = json!(mode);
         entity["mode_state_template"] = json!(HVAC_MODE_STATE);
-        entity["preset_modes"] = json!(presets);
-        entity["preset_mode_state_topic"] = json!(mode);
-        entity["preset_mode_value_template"] = json!(format!(
-            "{{{{ value if value in {} else 'none' }}}}",
-            json!(presets)
-        ));
         if let Some(heating) = field("sDisplay", "heatingHC") {
             entity["action_topic"] = json!(heating);
             entity["action_template"] = json!(HVAC_ACTION);
@@ -302,6 +296,15 @@ fn combined(model: &Model, config: &MqttConfig, read_only: bool, device: &Json) 
         if writable("pOpMode") {
             entity["mode_command_topic"] = json!(set_topic("pOpMode"));
             entity["mode_command_template"] = json!(HVAC_MODE_COMMAND);
+            // Home Assistant takes `preset_modes` and `preset_mode_command_topic` only
+            // together. One without the other and it rejects the whole entity, so a
+            // read-only climate has no presets. Its mode still shows the operating mode.
+            entity["preset_modes"] = json!(presets);
+            entity["preset_mode_state_topic"] = json!(mode);
+            entity["preset_mode_value_template"] = json!(format!(
+                "{{{{ value if value in {} else 'none' }}}}",
+                json!(presets)
+            ));
             entity["preset_mode_command_topic"] = json!(set_topic("pOpMode"));
             entity["preset_mode_command_template"] =
                 json!("{{ 'automatic' if value == 'none' else value }}");
@@ -704,6 +707,16 @@ mod tests {
                 op_mode
             );
         }
+        // Every preset reaches the heat pump as an operating mode it can encode.
+        let op = model.register("pOpMode").unwrap();
+        let presets = climate.config["preset_modes"].as_array().unwrap();
+        for preset in presets.iter().map(|p| p.as_str().unwrap()).chain(["none"]) {
+            let value = render(climate, "preset_mode_command_template", preset);
+            assert!(
+                crate::codec::encode_set(&model, op, &value).is_ok(),
+                "{preset}"
+            );
+        }
         assert_eq!(render(climate, "action_template", "ON"), "heating");
         assert_eq!(render(climate, "action_template", "OFF"), "idle");
     }
@@ -750,6 +763,25 @@ mod tests {
         }
     }
 
+    /// Fields that Home Assistant accepts only as a group. One without the other makes
+    /// it reject the discovery message.
+    #[test]
+    fn preset_modes_come_only_with_their_command_topic() {
+        for firmware in Firmware::ALL {
+            for read_only in [false, true] {
+                let all = entities(&Model::new(firmware), &MqttConfig::default(), read_only);
+                for entity in &all {
+                    assert_eq!(
+                        entity.config.get("preset_modes").is_some(),
+                        entity.config.get("preset_mode_command_topic").is_some(),
+                        "{firmware} read_only={read_only} {}",
+                        entity.topic
+                    );
+                }
+            }
+        }
+    }
+
     #[test]
     fn read_only_announces_no_controls() {
         let model = Model::new(Firmware::V539);
@@ -759,6 +791,17 @@ mod tests {
                 assert!(!key.ends_with("command_topic"), "{} {key}", entity.topic);
             }
         }
+        // Home Assistant takes `preset_modes` and `preset_mode_command_topic` only
+        // together and drops the whole entity otherwise.
+        let climate = &find(&all, "foehn_climate_hc1").config;
+        for key in [
+            "preset_modes",
+            "preset_mode_state_topic",
+            "preset_mode_value_template",
+        ] {
+            assert!(climate.get(key).is_none(), "{key}");
+        }
+        assert_eq!(climate["mode_state_topic"], "foehn/pOpMode");
         // Still there, as displays.
         assert_eq!(
             find(&all, "foehn_climate_hc1").config["temperature_state_topic"],

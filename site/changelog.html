@@ -36,6 +36,16 @@
       <a href="https://github.com/thorsten/foehn/releases">releases page</a>.
     </p>
 
+    <h2 id="v0.3.4">0.3.4 <time datetime="2026-12-31">31 December 2026</time></h2>
+    <ul>
+      <li>Fixed: with <code>read_only = true</code> Home Assistant rejected the
+        <code>climate</code> entity of heating circuit 1 (<em>some but not all values in
+        the same group of inclusion 'preset_modes'</em>). It announced presets without a
+        topic to set them. A read-only <code>climate</code> now has no presets; its mode
+        still shows the operating mode. With <code>read_only = false</code> nothing
+        changes.</li>
+    </ul>
+
     <h2 id="v0.3.3">0.3.3 <time datetime="2026-12-28">28 December 2026</time></h2>
     <ul>
       <li>New firmware choice <code>5.09</code>: the registers of <code>5.39</code>, with
